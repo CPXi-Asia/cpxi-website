@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { isLeadSource, leadSourceLabel, LEAD_SOURCE_DETAIL_MAX } from "../../_lib/lead-source";
 
 export const runtime = "nodejs"; // nodemailer requires Node runtime, not Edge.
 
@@ -10,6 +11,8 @@ type Payload = {
   company?: string;
   email?: string;
   message?: string;
+  source?: string;
+  sourceDetail?: string;
 };
 
 export async function POST(request: Request) {
@@ -24,6 +27,14 @@ export async function POST(request: Request) {
   const company = body.company?.trim() ?? "";
   const email = body.email?.trim() ?? "";
   const message = body.message?.trim() ?? "";
+  // Optional. An unknown value is ignored rather than rejected, so a stale form never blocks a lead.
+  const rawSource = typeof body.source === "string" ? body.source : "";
+  const source = isLeadSource(rawSource) ? rawSource : "";
+  const sourceDetail =
+    source && typeof body.sourceDetail === "string"
+      ? body.sourceDetail.replace(/\s+/g, " ").trim().slice(0, LEAD_SOURCE_DETAIL_MAX)
+      : "";
+  const heardVia = (source && leadSourceLabel(source)) || "Not given";
 
   if (!name || !company || !email || !message) {
     return NextResponse.json({ error: "All fields are required." }, { status: 400 });
@@ -43,6 +54,8 @@ export async function POST(request: Request) {
       company,
       email,
       message,
+      heardVia,
+      sourceDetail,
     });
     return NextResponse.json({ ok: true, delivered: false });
   }
@@ -64,6 +77,8 @@ export async function POST(request: Request) {
         `Name:    ${name}`,
         `Company: ${company}`,
         `Email:   ${email}`,
+        `Heard via: ${heardVia}`,
+        ...(sourceDetail ? [`Source detail: ${sourceDetail}`] : []),
         ``,
         `Message:`,
         message,

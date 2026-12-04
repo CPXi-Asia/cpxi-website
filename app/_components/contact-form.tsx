@@ -2,24 +2,30 @@
 
 import { useState } from "react";
 import { sendGTMEvent } from "@next/third-parties/google";
+import { LEAD_SOURCES, LEAD_SOURCES_WITH_DETAIL, LEAD_SOURCE_DETAIL_MAX } from "../_lib/lead-source";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
 export function ContactForm({ formId }: { formId: string }) {
   const [status, setStatus] = useState<Status>("idle");
   const [errorMessage, setErrorMessage] = useState<string>("");
+  const [source, setSource] = useState<string>("");
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    // Keep the form element now: React clears event.currentTarget once the handler awaits.
+    const form = event.currentTarget;
     setStatus("submitting");
     setErrorMessage("");
 
-    const formData = new FormData(event.currentTarget);
+    const formData = new FormData(form);
     const payload = {
       name: String(formData.get("name") ?? "").trim(),
       company: String(formData.get("company") ?? "").trim(),
       email: String(formData.get("email") ?? "").trim(),
       message: String(formData.get("message") ?? "").trim(),
+      source: String(formData.get("source") ?? ""),
+      sourceDetail: String(formData.get("sourceDetail") ?? "").trim(),
     };
 
     try {
@@ -35,8 +41,10 @@ export function ContactForm({ formId }: { formId: string }) {
       setStatus("success");
       // Lead conversion signal — map to a GA4 key event + Google Ads
       // conversion in the GTM UI (trigger: custom event "contact_form_submit").
-      sendGTMEvent({ event: "contact_form_submit", form_id: formId });
-      event.currentTarget.reset();
+      // lead_source is a fixed value from LEAD_SOURCES; the free-text detail stays out of GTM.
+      sendGTMEvent({ event: "contact_form_submit", form_id: formId, lead_source: payload.source || "not_given" });
+      form.reset();
+      setSource("");
     } catch (err) {
       setStatus("error");
       setErrorMessage(err instanceof Error ? err.message : "Something went wrong.");
@@ -97,6 +105,39 @@ export function ContactForm({ formId }: { formId: string }) {
         />
       </Field>
 
+      <Field id={`${formId}-source`} name="source" label="How did you hear about us?">
+        <select
+          id={`${formId}-source`}
+          name="source"
+          value={source}
+          onChange={(e) => setSource(e.target.value)}
+          className={`${inputClass} [&>option]:bg-surface`}
+        >
+          <option value="">Choose one (optional)</option>
+          {LEAD_SOURCES.map((s) => (
+            <option key={s.value} value={s.value}>
+              {s.label}
+            </option>
+          ))}
+        </select>
+      </Field>
+
+      {LEAD_SOURCES_WITH_DETAIL.has(source) && (
+        <Field
+          id={`${formId}-source-detail`}
+          name="sourceDetail"
+          label={DETAIL_LABELS[source] ?? "Tell us more"}
+        >
+          <input
+            id={`${formId}-source-detail`}
+            name="sourceDetail"
+            type="text"
+            maxLength={LEAD_SOURCE_DETAIL_MAX}
+            className={inputClass}
+          />
+        </Field>
+      )}
+
       <button
         type="submit"
         disabled={status === "submitting"}
@@ -113,6 +154,12 @@ export function ContactForm({ formId }: { formId: string }) {
     </form>
   );
 }
+
+const DETAIL_LABELS: Record<string, string> = {
+  "ai-assistant": "Which assistant, and what did you ask it?",
+  referral: "Who referred you?",
+  other: "Where did you hear about us?",
+};
 
 const inputClass =
   "w-full rounded-md border border-surface-border bg-background/40 px-4 py-3 text-base text-foreground placeholder:text-muted focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent";
