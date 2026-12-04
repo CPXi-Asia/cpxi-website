@@ -13,10 +13,12 @@ export function ContactForm({ formId }: { formId: string }) {
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    // Keep the form element now: React clears event.currentTarget once the handler awaits.
+    const form = event.currentTarget;
     setStatus("submitting");
     setErrorMessage("");
 
-    const formData = new FormData(event.currentTarget);
+    const formData = new FormData(form);
     const payload = {
       name: String(formData.get("name") ?? "").trim(),
       company: String(formData.get("company") ?? "").trim(),
@@ -41,7 +43,7 @@ export function ContactForm({ formId }: { formId: string }) {
       // conversion in the GTM UI (trigger: custom event "contact_form_submit").
       // lead_source is a fixed value from LEAD_SOURCES; the free-text detail stays out of GTM.
       sendGTMEvent({ event: "contact_form_submit", form_id: formId, lead_source: payload.source || "not_given" });
-      event.currentTarget.reset();
+      form.reset();
       setSource("");
     } catch (err) {
       setStatus("error");

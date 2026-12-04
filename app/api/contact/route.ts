@@ -34,9 +34,7 @@ export async function POST(request: Request) {
     source && typeof body.sourceDetail === "string"
       ? body.sourceDetail.replace(/\s+/g, " ").trim().slice(0, LEAD_SOURCE_DETAIL_MAX)
       : "";
-  const heardVia = source
-    ? `${leadSourceLabel(source)}${sourceDetail ? ` (${sourceDetail})` : ""}`
-    : "Not given";
+  const heardVia = (source && leadSourceLabel(source)) || "Not given";
 
   if (!name || !company || !email || !message) {
     return NextResponse.json({ error: "All fields are required." }, { status: 400 });
@@ -57,6 +55,7 @@ export async function POST(request: Request) {
       email,
       message,
       heardVia,
+      sourceDetail,
     });
     return NextResponse.json({ ok: true, delivered: false });
   }
@@ -79,6 +78,7 @@ export async function POST(request: Request) {
         `Company: ${company}`,
         `Email:   ${email}`,
         `Heard via: ${heardVia}`,
+        ...(sourceDetail ? [`Source detail: ${sourceDetail}`] : []),
         ``,
         `Message:`,
         message,
