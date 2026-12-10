@@ -113,7 +113,7 @@ const page: ServicePage = {
       a: "Yes. CPXi Asia is also a performance marketing agency, so we can use the CDP's audiences in paid media across Google, Meta, TikTok and programmatic, and measure the results against revenue.",
     },
   ],
-  relatedCaseStudies: ["sats-travel-app"],
+  relatedCaseStudies: [],
   caseStudyServices: ["Marketing Technology"],
   published: "2026-10-22",
   updated: "2026-10-22",

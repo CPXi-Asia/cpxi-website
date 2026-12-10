@@ -121,7 +121,7 @@ const insight: Insight = {
     },
   ],
   relatedServices: ["performance-marketing", "cdp-implementation"],
-  relatedCaseStudies: ["property-developer-overseas-leads"],
+  relatedCaseStudies: ["volvo-ex30-xc60-lead-generation", "uol-parktown-residence"],
   sources: [
     {
       name: "Google Ads Help: About offline conversion imports",
