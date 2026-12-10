@@ -36,6 +36,3 @@ export const DEFINITION =
 export const FIT =
   "We are the right fit for mid-market and enterprise brands that want one senior-led team across media and marketing technology, and vendor-agnostic advice on which platforms to use.";
 
-// Date stamp for the "at a glance" facts. Bump it whenever those facts are
-// re-checked; AI engines favour figures with an explicit "as of".
-export const FACTS_AS_OF = "October 2026";

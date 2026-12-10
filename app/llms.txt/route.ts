@@ -10,7 +10,6 @@ import {
   CONTACT_EMAIL,
   DEFINITION,
   DESCRIPTION,
-  FACTS_AS_OF,
   FIT,
   ORIGIN,
   SITE_NAME,
@@ -36,7 +35,7 @@ ${FIT}
 
 ${ORIGIN}
 
-## At a glance (as of ${FACTS_AS_OF})
+## At a glance
 
 ${AT_A_GLANCE.map((f) => `- ${f.term}: ${f.value}`).join("\n")}
 
