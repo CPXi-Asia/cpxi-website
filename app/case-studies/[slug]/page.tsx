@@ -43,15 +43,6 @@ export async function generateMetadata(
   };
 }
 
-// Pinned to Singapore time so the build server's timezone can't shift a date.
-const dateFormat = new Intl.DateTimeFormat("en-SG", {
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-  timeZone: "Asia/Singapore",
-});
-const formatDate = (iso: string) => dateFormat.format(new Date(`${iso}T00:00:00+08:00`));
-
 export default async function CaseStudyPage(props: PageProps<"/case-studies/[slug]">) {
   const { slug } = await props.params;
   const study = getCaseStudy(slug);
@@ -121,10 +112,6 @@ export default async function CaseStudyPage(props: PageProps<"/case-studies/[slu
           {study.headline}
         </h1>
         <p className="mt-6 text-lg leading-relaxed text-muted sm:text-xl">{study.summary}</p>
-        <p className="mt-6 text-xs text-muted">
-          Published {formatDate(study.published)}
-          {study.updated !== study.published && <> · Updated {formatDate(study.updated)}</>}
-        </p>
 
         <section aria-labelledby="results-heading" className="mt-12">
           <h2 id="results-heading" className="text-sm font-medium uppercase tracking-wider text-muted">

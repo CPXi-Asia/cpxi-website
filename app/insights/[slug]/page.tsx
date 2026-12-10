@@ -34,15 +34,6 @@ export async function generateMetadata(props: PageProps<"/insights/[slug]">): Pr
   };
 }
 
-// Pinned to Singapore time so the build server's timezone can't shift a date.
-const formatDate = (iso: string) =>
-  new Intl.DateTimeFormat("en-SG", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "Asia/Singapore",
-  }).format(new Date(`${iso}T00:00:00+08:00`));
-
 export default async function InsightPage(props: PageProps<"/insights/[slug]">) {
   const { slug } = await props.params;
   const insight = getInsight(slug);
@@ -116,13 +107,7 @@ export default async function InsightPage(props: PageProps<"/insights/[slug]">) 
           {insight.title}
         </h1>
         <p className="mt-5 text-sm text-muted">
-          By {SITE_NAME} · Published{" "}
-          <time dateTime={insight.published}>{formatDate(insight.published)}</time>
-          {insight.updated !== insight.published && (
-            <>
-              {" "}· Updated <time dateTime={insight.updated}>{formatDate(insight.updated)}</time>
-            </>
-          )}
+          By {SITE_NAME}
         </p>
 
         <p className="mt-8 text-lg leading-relaxed text-foreground sm:text-xl">{insight.answer}</p>

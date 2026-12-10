@@ -27,15 +27,6 @@ export async function generateMetadata(props: PageProps<"/services/[slug]">): Pr
   };
 }
 
-// Pinned to Singapore time so the build server's timezone can't shift a date.
-const formatDate = (iso: string) =>
-  new Intl.DateTimeFormat("en-SG", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "Asia/Singapore",
-  }).format(new Date(`${iso}T00:00:00+08:00`));
-
 export default async function ServicePageRoute(props: PageProps<"/services/[slug]">) {
   const { slug } = await props.params;
   const page = getServicePage(slug);
@@ -119,7 +110,6 @@ export default async function ServicePageRoute(props: PageProps<"/services/[slug
           >
             Talk to us
           </Link>
-          <p className="text-xs text-muted">Updated {formatDate(page.updated)}</p>
         </div>
 
         {page.sections.map((section, i) => {
