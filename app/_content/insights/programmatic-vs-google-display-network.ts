@@ -134,7 +134,7 @@ const insight: Insight = {
     },
   ],
   relatedServices: ["performance-marketing", "programmatic-dooh-advertising"],
-  relatedCaseStudies: ["fmcg-retailer-ecommerce-growth", "property-developer-overseas-leads"],
+  relatedCaseStudies: ["uol-parktown-residence", "yeos-hari-raya-2026"],
   sources: [
     {
       name: "Google Ads Help: About Display ads and the Google Display Network",

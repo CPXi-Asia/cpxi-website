@@ -13,16 +13,22 @@ const nextConfig: NextConfig = {
         destination: "https://www.cpxi-asia.com/:path*",
         permanent: true,
       })),
-      // Legacy CodeIgniter case studies (/read/<id>/<slug>, also live on
-      // sg.cpxi-asia.com) now have republished pages; send each to its own.
-      ...Object.entries({
-        "1": "fmcg-retailer-ecommerce-growth",
-        "2": "luxury-retailer-ecommerce-roas",
-        "3": "tertiary-institution-student-recruitment",
-        "4": "property-developer-overseas-leads",
-      }).map(([id, slug]) => ({
+      // The four anonymous legacy case studies (old CodeIgniter /read/<id>/
+      // URLs, then republished under /case-studies/) were replaced by the
+      // named, client-verified set in December 2026: send both to the index.
+      ...["1", "2", "3", "4"].map((id) => ({
         source: `/read/${id}/:rest*`,
-        destination: `/case-studies/${slug}`,
+        destination: "/case-studies",
+        permanent: true,
+      })),
+      ...[
+        "fmcg-retailer-ecommerce-growth",
+        "luxury-retailer-ecommerce-roas",
+        "tertiary-institution-student-recruitment",
+        "property-developer-overseas-leads",
+      ].map((slug) => ({
+        source: `/case-studies/${slug}`,
+        destination: "/case-studies",
         permanent: true,
       })),
       { source: "/page/privacy", destination: "/privacy", permanent: true },

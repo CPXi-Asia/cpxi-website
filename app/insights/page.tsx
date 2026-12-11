@@ -15,14 +15,6 @@ export const metadata: Metadata = {
   openGraph: { url: "/insights", title: `${TITLE} | ${SITE_NAME}`, description: DESCRIPTION },
 };
 
-const formatDate = (iso: string) =>
-  new Intl.DateTimeFormat("en-SG", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "Asia/Singapore",
-  }).format(new Date(`${iso}T00:00:00+08:00`));
-
 export default function InsightsPage() {
   return (
     <main className="px-6 pb-24 pt-14 sm:px-10 sm:pt-20 lg:px-16">
@@ -60,10 +52,7 @@ export default function InsightsPage() {
                 href={insightPath(i.slug)}
                 className="group flex h-full flex-col rounded-xl border border-surface-border bg-surface p-6 transition-colors hover:border-accent sm:p-8"
               >
-                <p className="text-xs font-medium uppercase tracking-wider text-muted">
-                  <time dateTime={i.published}>{formatDate(i.published)}</time>
-                </p>
-                <h3 className="mt-4 text-xl font-semibold leading-snug text-foreground group-hover:text-accent-hover">
+                <h3 className="text-xl font-semibold leading-snug text-foreground group-hover:text-accent-hover">
                   {i.title}
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted">{i.metaDescription}</p>

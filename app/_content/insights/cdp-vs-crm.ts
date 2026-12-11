@@ -122,7 +122,6 @@ const insight: Insight = {
     },
   ],
   relatedServices: ["cdp-implementation"],
-  relatedCaseStudies: ["sats-travel-app"],
   sources: [
     {
       name: "Personal Data Protection Commission Singapore: PDPA overview",
