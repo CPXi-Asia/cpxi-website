@@ -14,8 +14,9 @@ const nextConfig: NextConfig = {
         permanent: true,
       })),
       // Legacy CodeIgniter URLs still in Google's index (/page/career,
-      // /page/privacy, /read/<id>/<slug> blog posts). The one-pager has no
-      // equivalents yet, so send them home instead of 404ing.
+      // /page/privacy, /read/<id>/<slug> blog posts). Privacy has a new page;
+      // the rest have no equivalents yet, so send them home instead of 404ing.
+      { source: "/page/privacy", destination: "/privacy", permanent: true },
       { source: "/page/:path*", destination: "/", permanent: true },
       { source: "/read/:path*", destination: "/", permanent: true },
     ];
