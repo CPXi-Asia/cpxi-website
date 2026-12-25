@@ -6,6 +6,10 @@ export const runtime = "nodejs"; // nodemailer requires Node runtime, not Edge.
 
 const TO_EMAIL = "hello@cpxi-asia.com";
 
+// Name and company go into mail headers. Trimming an overlong value keeps the lead; the message is body text only.
+const HEADER_FIELD_MAX = 200;
+const EMAIL_MAX = 254; // longest address SMTP allows
+
 type Payload = {
   name?: string;
   company?: string;
@@ -23,8 +27,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
   }
 
-  const name = body.name?.trim() ?? "";
-  const company = body.company?.trim() ?? "";
+  const name = body.name?.trim().slice(0, HEADER_FIELD_MAX) ?? "";
+  const company = body.company?.trim().slice(0, HEADER_FIELD_MAX) ?? "";
   const email = body.email?.trim() ?? "";
   const message = body.message?.trim() ?? "";
   // Optional. An unknown value is ignored rather than rejected, so a stale form never blocks a lead.
@@ -39,7 +43,7 @@ export async function POST(request: Request) {
   if (!name || !company || !email || !message) {
     return NextResponse.json({ error: "All fields are required." }, { status: 400 });
   }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (email.length > EMAIL_MAX || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return NextResponse.json({ error: "Invalid email address." }, { status: 400 });
   }
 
@@ -71,7 +75,8 @@ export async function POST(request: Request) {
     await transporter.sendMail({
       from: `"CPXi Asia Website" <${smtpUser}>`,
       to: TO_EMAIL,
-      replyTo: `"${name}" <${email}>`,
+      // An object, not a string: a quote in the name could otherwise add more reply addresses.
+      replyTo: { name, address: email },
       subject: `New website lead: ${company}`,
       text: [
         `Name:    ${name}`,
