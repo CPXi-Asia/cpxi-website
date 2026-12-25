@@ -5,6 +5,11 @@ export const SITE_URL = "https://www.cpxi-asia.com";
 export const SITE_NAME = "CPXi Asia";
 export const CONTACT_EMAIL = "hello@cpxi-asia.com";
 export const TAGLINE = "Performance marketing and technology for brands across Asia";
+// Current until the office move in January 2027; update here, in the Google
+// Business Profile and on directory listings on the same day.
+export const STREET_ADDRESS = "60 Paya Lebar Road, #08-20 Paya Lebar Square";
+export const POSTAL_CODE = "409051";
+export const ADDRESS = `${STREET_ADDRESS}, Singapore ${POSTAL_CODE}`;
 
 // Converged from public sources (2026-10-14): Jakarta office launched early
 // 2014 (ACN/Antara press release, 5 May 2014), CPXI Singapore Pte. Ltd.

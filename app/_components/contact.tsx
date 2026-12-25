@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ContactForm } from "./contact-form";
 
 export function Contact() {
@@ -53,6 +54,11 @@ export function Contact() {
 
       <footer className="mx-auto mt-24 max-w-7xl border-t border-surface-border pt-8 text-center text-xs text-muted">
         <p>© {new Date().getFullYear()} CPXi Asia. All rights reserved.</p>
+        <p className="mt-2">
+          <Link href="/privacy" className="underline underline-offset-4 transition-colors hover:text-foreground">
+            Privacy policy
+          </Link>
+        </p>
       </footer>
     </section>
   );
