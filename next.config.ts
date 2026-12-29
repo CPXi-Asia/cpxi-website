@@ -19,6 +19,12 @@ const nextConfig: NextConfig = {
       { source: "/page/privacy", destination: "/privacy", permanent: true },
       { source: "/page/:path*", destination: "/", permanent: true },
       { source: "/read/:path*", destination: "/", permanent: true },
+      // The old blog index and anything under it (/blog, /blog/<slug>) gave a
+      // 404 (checked 2026-12-29). No blog exists on this site yet, so send
+      // them home like the other legacy URLs. ":path*" also matches "/blog"
+      // itself; the first line says so in plain sight.
+      { source: "/blog", destination: "/", permanent: true },
+      { source: "/blog/:path*", destination: "/", permanent: true },
     ];
   },
 };
