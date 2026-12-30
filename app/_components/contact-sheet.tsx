@@ -94,14 +94,21 @@ export function ContactSheet({ children }: { children: React.ReactNode }) {
       sheet.style.removeProperty("--vvt");
 
       // Focus goes back to what opened the sheet, or to the nearest thing
-      // still on screen.
+      // still on screen. It must be on screen: focus on something further
+      // down would scroll the page there (opened from the menu at the top,
+      // the page used to land on the contact block when the form closed).
       const candidates = [
         triggerRef.current,
         document.querySelector<HTMLElement>(".sheet-open"),
         document.getElementById("menu-button"),
       ];
       triggerRef.current = null;
-      candidates.find((el) => el && el.isConnected && el.getClientRects().length > 0)?.focus();
+      const onScreen = (el: HTMLElement | null) => {
+        if (!el || !el.isConnected) return false;
+        const box = el.getBoundingClientRect();
+        return box.width > 0 && box.bottom > 0 && box.top < window.innerHeight;
+      };
+      candidates.find(onScreen)?.focus();
     };
   }, [open]);
 
