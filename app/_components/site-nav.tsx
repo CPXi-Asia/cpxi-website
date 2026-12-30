@@ -12,13 +12,19 @@ const LINKS = [
   { label: "Partners", hash: "#partners" },
 ] as const;
 
-// The top bar, and the menu that fills the screen on a phone.
+// The top bar (one navy band, the hero's own colour) and the menu that fills
+// the screen on a phone. The menu repeats the bar at the same size, so
+// nothing jumps when it opens or closes.
 // `base` is "" on the home page and "/" on any other page, so the links
 // always lead to the home page sections.
 // Without this script the menu still opens: the button is a link to #menu
 // and globals.css shows the menu while that is the address.
 export function SiteNav({ base = "" }: { base?: string }) {
   const [open, setOpen] = useState(false);
+  // The button in the bar is a quiet outline while the hero's own lime button
+  // is on screen, and turns lime once that one has scrolled away. A page with
+  // no hero button (base is set) shows it lime from the start.
+  const [lime, setLime] = useState(base !== "");
   const menuRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLAnchorElement>(null);
   const closeRef = useRef<HTMLAnchorElement>(null);
@@ -33,6 +39,13 @@ export function SiteNav({ base = "" }: { base?: string }) {
     };
     phone.addEventListener("change", onWidth);
 
+    const hero = document.getElementById("hero-cta");
+    const watch =
+      hero && "IntersectionObserver" in window
+        ? new IntersectionObserver(([entry]) => setLime(!entry.isIntersecting), { rootMargin: "-72px 0px 0px 0px" })
+        : null;
+    if (hero) watch?.observe(hero);
+
     let frame = 0;
     if (window.location.hash === "#menu") {
       window.history.replaceState(null, "", window.location.pathname + window.location.search);
@@ -40,6 +53,7 @@ export function SiteNav({ base = "" }: { base?: string }) {
     }
     return () => {
       cancelAnimationFrame(frame);
+      watch?.disconnect();
       phone.removeEventListener("change", onWidth);
       delete root.dataset.nav;
     };
@@ -92,9 +106,10 @@ export function SiteNav({ base = "" }: { base?: string }) {
     <>
       <header className="nav">
         <div className="in">
-          <Link href="/" className="logo-blk" aria-label="CPXi Asia home">
+          <Link href="/" className="nav-home" aria-label="CPXi Asia home">
             <Logo className="nav-logo" />
           </Link>
+          <span className="sp" />
           <nav aria-label="Sections" className="links">
             {LINKS.map((l) => (
               <a key={l.hash} href={`${base}${l.hash}`}>
@@ -102,8 +117,7 @@ export function SiteNav({ base = "" }: { base?: string }) {
               </a>
             ))}
           </nav>
-          <span className="sp" />
-          <a href={`${base}#contact`} className="nb">
+          <a href={`${base}#contact`} className={`nb${lime ? " lime" : ""}`}>
             Get in touch
           </a>
           <a
@@ -135,7 +149,7 @@ export function SiteNav({ base = "" }: { base?: string }) {
         aria-label="Menu"
       >
         <div className="mhead">
-          <span className="logo-blk">
+          <span className="nav-home">
             <Logo className="nav-logo" />
           </span>
           <a

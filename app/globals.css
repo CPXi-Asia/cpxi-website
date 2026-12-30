@@ -14,7 +14,6 @@
   --navy: #0a1b45;
   --ink: #0b0b0d;
   --cyan: #a6ecff;
-  --block: #eef1ec; /* the small blocks of the top bar */
   --gut: 20px;
   --safe-l: env(safe-area-inset-left, 0px);
   --safe-r: env(safe-area-inset-right, 0px);
@@ -23,6 +22,7 @@
   --h1: clamp(54px, 7.4vw, 76px);
   --h2: clamp(34px, 5.3vw, 54px);
   --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --bar: 72px; /* height of the top bar */
 }
 
 @theme inline {
@@ -48,7 +48,7 @@ body {
 
 /* A link target must not land under the top bar. */
 [id] {
-  scroll-margin-top: 72px;
+  scroll-margin-top: calc(var(--bar) + var(--safe-t));
 }
 
 :focus-visible {
@@ -146,125 +146,126 @@ h2 {
   background: var(--pk);
 }
 
-/* ---- Top bar: small floating blocks ---- */
-/* The bar has its own layer, apart from the hero's moving layers, so the
-   browser never has to redraw it with them. Order above the page: pinned
-   bar 30, top bar 40, form sheet 60, menu 70. */
+/* ---- Top bar: one navy band, the hero's own colour. At the top it melts
+   into the hero; on scroll it stays one clean band over the light sections.
+   It has its own layer, apart from the hero's moving layers. Order above the
+   page: pinned bar 30, top bar 40, form sheet 60, menu 70. ---- */
 .nav {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 40;
-  pointer-events: none;
+  background: var(--navy);
+  color: #fff;
+  padding-top: var(--safe-t);
   transform: translateZ(0);
   will-change: transform;
   isolation: isolate;
   backface-visibility: hidden;
 }
-.nav .in {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  padding-top: calc(14px + var(--safe-t));
-}
-.nav .in > * {
-  pointer-events: auto;
-}
-.logo-blk {
-  background: var(--block);
-  color: var(--ink);
-  height: 40px;
-  padding: 0 12px;
+.nav .in,
+.mhead {
   display: flex;
   align-items: center;
-  border-radius: 2px;
+  height: var(--bar);
+}
+.nav-home {
+  display: block;
   flex: none;
+  color: #fff;
+  /* Half a pixel up, and the links half a pixel down (below): the wordmark
+     and the links then share one baseline, each within a pixel of the bar's
+     centre line. */
+  margin-bottom: 1px;
 }
 .nav-logo {
-  height: 21px;
+  height: 28px;
   width: auto;
   display: block;
-}
-.links {
-  background: var(--block);
-  color: var(--ink);
-  height: 30px;
-  display: flex;
-  gap: 20px;
-  padding: 0 14px;
-  align-items: center;
-  font-size: 12.5px;
-  font-weight: 500;
-  border-radius: 2px;
-}
-.links a {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  height: 100%;
-}
-.links a::before {
-  content: "";
-  width: 4px;
-  height: 4px;
-  background: #6b706a;
-}
-.links a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 .sp {
   flex: 1;
 }
+.links {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  padding-top: 2px;
+}
+.links a {
+  color: rgb(255 255 255 / 0.8);
+  padding: 8px 0;
+}
+.links a:hover,
+.links a:focus-visible {
+  color: #fff;
+}
 .nb {
-  height: 34px;
-  padding: 0 16px;
+  height: 40px;
+  padding: 0 18px;
+  margin-left: 32px;
   display: flex;
   align-items: center;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 500;
-  background: var(--ink);
   color: #fff;
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.6);
   border-radius: 2px;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    box-shadow 0.2s;
 }
 .nb:hover {
-  background: #2a2a2f;
+  box-shadow: inset 0 0 0 1.5px #fff;
+}
+.nb.lime {
+  background: var(--pri);
+  color: #04122e;
+  box-shadow: none;
+}
+.nb.lime:hover {
+  background: #d6ff72;
 }
 .nav :focus-visible,
+.menu :focus-visible {
+  outline: 2px solid #c6ff3d;
+  outline-offset: 3px;
+}
 .bar :focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
   box-shadow: 0 0 0 5px #fff;
 }
+/* Menu and close: a bare icon inside a 44 px touch area. The area reaches
+   13 px past the column so the icon itself ends on the column edge. */
 .mb,
 .xbtn {
-  width: 40px;
-  height: 40px;
-  background: var(--block);
-  color: var(--ink);
-  border-radius: 2px;
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
-  position: relative;
   flex: none;
   cursor: pointer;
+  border-radius: 2px;
 }
-/* A 48 px touch area around the 40 px block. */
-.mb::after,
-.xbtn::after {
-  content: "";
-  position: absolute;
-  inset: -4px;
+.mb,
+.menu .xbtn {
+  color: #fff;
+  margin-right: -13px;
 }
 .mb {
   display: none;
 }
 .mb i {
-  width: 16px;
+  width: 18px;
   height: 10px;
-  border-top: 2px solid var(--ink);
-  border-bottom: 2px solid var(--ink);
+  border-top: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
   display: block;
 }
 .xbtn::before {
@@ -272,8 +273,8 @@ h2 {
   width: 18px;
   height: 18px;
   background:
-    linear-gradient(var(--ink), var(--ink)) center / 100% 2px no-repeat,
-    linear-gradient(var(--ink), var(--ink)) center / 2px 100% no-repeat;
+    linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
   transform: rotate(45deg);
 }
 
@@ -304,7 +305,7 @@ h2 {
 /* ---- Hero: headline low on the left, squares rising on the right ---- */
 .hero {
   display: flex;
-  min-height: clamp(612px, calc(100svh - 108px), 820px);
+  min-height: clamp(612px, calc(100svh - 108px), 720px);
 }
 .hero .in {
   display: flex;
@@ -314,6 +315,10 @@ h2 {
 }
 .hero h1 {
   max-width: 800px;
+  /* The first letter carries blank space on its left. Pulling the headline
+     back by it puts the letters themselves on the column edge, under the
+     logo and above the paragraph and the button. */
+  margin-left: -0.084em;
 }
 .sub {
   max-width: 372px;
@@ -877,10 +882,21 @@ h1 .w {
   animation: up 0.7s 900ms both;
 }
 
+/* ---- A tall, wide window: the field of squares grows so it fills the
+   space the headline leaves above it. The headline stays low on the left. ---- */
+@media (min-width: 1400px) and (min-height: 880px) {
+  .motif {
+    transform: scale(1.3);
+  }
+}
+
 /* ---- Between a phone and a full desktop ---- */
 @media (min-width: 768px) and (max-width: 1099px) {
+  .hero {
+    min-height: clamp(560px, calc(100svh - 108px), 640px);
+  }
   .motif {
-    transform: scale(0.72);
+    transform: scale(0.6);
   }
   .cta {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -902,9 +918,10 @@ h1 .w {
        "Performance", stays whole on one line (49 px at 320). */
     --h1: min(54px, 15.4vw);
     --h2: 34px;
+    --bar: 64px;
   }
-  .nav .in {
-    padding-top: calc(12px + var(--safe-t));
+  .nav-logo {
+    height: 26px;
   }
   .links,
   .nb {
@@ -1113,6 +1130,7 @@ h1 .w {
   }
   html[data-sheet] .sheet.open .sheet-head .xbtn {
     background: #fff;
+    color: var(--ink);
   }
   html[data-sheet] .sheet.open .sheet-body {
     overflow-y: auto;
@@ -1132,18 +1150,17 @@ h1 .w {
     z-index: 70;
     background: var(--bg);
     color: var(--fg);
-    padding: calc(12px + var(--safe-t)) calc(20px + var(--safe-r)) calc(24px + var(--safe-b)) calc(20px + var(--safe-l));
+    padding: var(--safe-t) calc(20px + var(--safe-r)) calc(24px + var(--safe-b)) calc(20px + var(--safe-l));
     overflow-y: auto;
     overscroll-behavior: contain;
     animation: menu-in 0.18s both;
   }
   .mhead {
-    display: flex;
     justify-content: space-between;
     flex: none;
   }
   .big {
-    margin-top: 44px;
+    margin-top: 24px;
     display: grid;
   }
   .big a {
@@ -1167,11 +1184,6 @@ h1 .w {
     padding: 4px 0;
     justify-self: start;
   }
-  .menu :focus-visible {
-    outline: 2px solid #c6ff3d;
-    outline-offset: 3px;
-  }
-
   /* The contact bar, pinned to the bottom. It clears the home indicator. */
   .bar {
     display: block;
