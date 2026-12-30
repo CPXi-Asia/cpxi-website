@@ -962,6 +962,17 @@ h1 .w {
 
 /* ---- Phones ---- */
 @media (max-width: 767px) {
+  /* Safari on iPhone shows the page's background colour past the end of the
+     page, in the strip under its own bar. While the footer is in view
+     (MotionGate sets data-ground) that colour is the footer ground's navy,
+     so the skyline's ground runs to the bottom of the screen. Only then:
+     higher up, Safari would tint its bar navy over the light sections.
+     Every section and the footer paint their own ground, so nothing on the
+     page itself changes. */
+  html[data-ground],
+  html[data-ground] body {
+    background: var(--navy);
+  }
   :root {
     /* 54 px. Under 351 px of screen it eases down so the longest word,
        "Performance", stays whole on one line (49 px at 320). */
