@@ -53,15 +53,15 @@ export function ContactForm({ formId }: { formId: string }) {
 
   if (status === "success") {
     return (
-      <div className="rounded-xl border border-surface-border bg-surface p-8 text-center">
-        <p className="text-lg font-medium text-foreground">Thanks, we got it.</p>
-        <p className="mt-2 text-sm text-muted">We&rsquo;ll respond within one business day.</p>
+      <div className="form-done" role="status">
+        <p className="form-done-t">Thanks, we got it.</p>
+        <p className="form-done-s">We&rsquo;ll respond within one business day.</p>
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+    <form onSubmit={handleSubmit} className="form" noValidate>
       <Field id={`${formId}-name`} name="name" label="Name" required>
         <input
           id={`${formId}-name`}
@@ -101,7 +101,7 @@ export function ContactForm({ formId }: { formId: string }) {
           name="message"
           required
           rows={4}
-          className={`${inputClass} resize-y`}
+          className={inputClass}
         />
       </Field>
 
@@ -111,7 +111,7 @@ export function ContactForm({ formId }: { formId: string }) {
           name="source"
           value={source}
           onChange={(e) => setSource(e.target.value)}
-          className={`${inputClass} [&>option]:bg-surface`}
+          className={inputClass}
         >
           <option value="">Choose one (optional)</option>
           {LEAD_SOURCES.map((s) => (
@@ -141,13 +141,13 @@ export function ContactForm({ formId }: { formId: string }) {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="w-full rounded-md bg-accent-strong px-5 py-3 text-base font-semibold text-white transition-colors hover:bg-accent-strong-hover disabled:opacity-60"
+        className="send"
       >
         {status === "submitting" ? "Sending…" : "Send message"}
       </button>
 
       {status === "error" && (
-        <p className="text-sm text-red-400" role="alert">
+        <p className="form-err" role="alert">
           {errorMessage}
         </p>
       )}
@@ -161,8 +161,7 @@ const DETAIL_LABELS: Record<string, string> = {
   other: "Where did you hear about us?",
 };
 
-const inputClass =
-  "w-full rounded-md border border-surface-border bg-background/40 px-4 py-3 text-base text-foreground placeholder:text-muted focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent";
+const inputClass = "field";
 
 function Field({
   id,
@@ -177,10 +176,10 @@ function Field({
   children: React.ReactNode;
 }) {
   return (
-    <div>
-      <label htmlFor={id} className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-muted">
+    <div className="fld">
+      <label htmlFor={id}>
         {label}
-        {required && <span className="ml-1 text-accent">*</span>}
+        {required && <span aria-hidden="true"> *</span>}
       </label>
       {children}
     </div>

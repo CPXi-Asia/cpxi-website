@@ -1,11 +1,10 @@
-// 34 client logos, two assets each:
-//  - /clients/<slug>.png        white silhouette (rest state, dimmed)
-//  - /clients/color/<slug>.png  dark-adapted full-color version (hover state):
-//    official brand art with neutral-dark pixels flipped to white (the same
-//    move brands make in their own dark-mode logos) so black wordmark text
-//    stays legible on this background.
-// `color: false` marks brands whose primary identity is monochrome
-// (no color version exists) — those brighten to full white on hover instead.
+import { LogoImg } from "./logo-img";
+
+// 34 client logos. The page shows /clients/<slug>.png, a white silhouette
+// that globals.css turns dark on the light grounds.
+// /clients/color/<slug>.png (full colour, adapted for a dark ground) is kept
+// in /public but not used: its white parts would vanish on white.
+// `color: false` marks brands with no colour version.
 // `tall` marks vertical lockups that get the full cell height, since the
 // standard height cap renders them illegibly small.
 // `name` is the alt text — the only place crawlers and AI engines can read
@@ -53,53 +52,67 @@ export const LOGOS: ReadonlyArray<{
   { slug: "yeos", name: "Yeo's" },
 ];
 
-export function ClientLogos() {
-  return (
-    <section
-      aria-label="Selected clients"
-      className="border-t border-surface-border px-6 py-14 sm:py-16"
-    >
-      <p className="mb-10 text-center text-xs font-medium uppercase tracking-wider text-muted sm:mb-12">
-        Trusted by leading brands
-      </p>
+const logoClass = (tall?: boolean) => (tall ? "lg tl" : "lg");
 
-      <ul className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-4 gap-y-6 sm:gap-x-6">
-        {LOGOS.map(({ slug, name, color = true, tall = false }) => {
-          const sizing = tall
-            ? "max-h-12 max-w-[7rem] sm:max-h-14 sm:max-w-[8.5rem]"
-            : "max-h-8 max-w-[7rem] sm:max-h-9 sm:max-w-[8.5rem]";
-          return (
-            <li
-              key={slug}
-              className="group relative flex h-12 w-32 items-center justify-center sm:h-14 sm:w-40"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={`/clients/${slug}.png`}
-                alt={name}
-                decoding="async"
-                loading="lazy"
-                className={`${sizing} w-auto opacity-70 brightness-[0.55] transition-[opacity,filter] duration-200 ${
-                  color
-                    ? "group-hover:opacity-0"
-                    : "group-hover:opacity-100 group-hover:brightness-100"
-                }`}
-              />
-              {color && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={`/clients/color/${slug}.png`}
-                  alt=""
-                  aria-hidden
-                  decoding="async"
-                  loading="lazy"
-                  className={`${sizing} absolute inset-0 m-auto w-auto opacity-0 transition-opacity duration-200 group-hover:opacity-100`}
-                />
-              )}
-            </li>
-          );
-        })}
-      </ul>
+// The moving row right under the hero. It repeats the names that the wall
+// below lists, so screen readers skip it.
+export function LogoStrip() {
+  const set = (eager: boolean) => (
+    <div className="mq-set">
+      {LOGOS.map(({ slug, tall }) => (
+        <LogoImg key={slug} src={`/clients/${slug}.png`} alt="" className={logoClass(tall)} eager={eager} />
+      ))}
+    </div>
+  );
+  return (
+    <section className="bd k-white strip">
+      <div className="mqw" aria-hidden="true">
+        <div className="mq">
+          {set(true)}
+          <div className="dup">{set(false)}</div>
+        </div>
+      </div>
+      <div className="in">
+        <p className="cap">Trusted by leading brands</p>
+      </div>
+    </section>
+  );
+}
+
+// The full wall. Wide screens: a grid of cells. Phones: three rows that
+// slide, the middle one the other way. The same markup serves both.
+const ROWS = [LOGOS.slice(0, 12), LOGOS.slice(12, 23), LOGOS.slice(23)];
+
+export function ClientWall() {
+  return (
+    <section id="clients" aria-label="Selected clients" className="bd k-paper wallb">
+      <div className="in">
+        <h2>Trusted by leading brands</h2>
+      </div>
+      <div className="wall-in">
+        <div className="wall">
+          {ROWS.map((row, i) => (
+            <div key={i} className={`wrow r${i}`}>
+              <div className="wr">
+                <ul className="wt">
+                  {row.map(({ slug, name, tall }) => (
+                    <li key={slug}>
+                      <LogoImg src={`/clients/${slug}.png`} alt={name} className={logoClass(tall)} />
+                    </li>
+                  ))}
+                </ul>
+                <ul className="wt dup" aria-hidden="true">
+                  {row.map(({ slug, tall }) => (
+                    <li key={slug}>
+                      <LogoImg src={`/clients/${slug}.png`} alt="" className={logoClass(tall)} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

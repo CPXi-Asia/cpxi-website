@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
 import { GoogleTagManager } from "@next/third-parties/google";
 import { StructuredData } from "./_components/structured-data";
@@ -31,6 +31,15 @@ export const metadata: Metadata = {
     icon: "/favicon-32x32.png",
     apple: "/apple-touch-icon.png",
   },
+};
+
+// "cover" lets the page reach under a phone's rounded corners and home
+// indicator; globals.css then keeps content clear of them with the safe area
+// insets. The pinned contact bar needs this to sit above the home indicator.
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({

@@ -1,32 +1,40 @@
-import { Logo } from "./logo";
-import { FOUNDING_YEAR } from "../_lib/site";
+import type { CSSProperties } from "react";
+import { BAND, FIELD } from "../_lib/squares";
+import { FOUNDING_YEAR, TAGLINE } from "../_lib/site";
+import { Squares } from "./squares";
+
+// Each word is its own box so the headline can arrive word by word. The
+// reduced motion setting turns that off in globals.css.
+const WORDS = `${TAGLINE}.`.split(" ");
 
 export function Hero() {
   return (
-    <section className="relative px-6 pt-8 sm:px-10 lg:px-16">
-      <header>
-        <Logo className="h-8 w-auto sm:h-10 text-foreground" />
-      </header>
-
-      {/* Centered on the page axis to match the logo bands below. */}
-      <div className="mx-auto flex w-full max-w-4xl flex-col items-center py-14 text-center sm:py-20">
-        <h1 className="text-4xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-          Performance marketing and technology{" "}
-          <span className="text-accent">for brands across Asia.</span>
+    <section className="bd k-navy hero">
+      <Squares field={FIELD} className="motif" />
+      <Squares field={BAND} className="motif-edge" />
+      <div className="in">
+        <h1>
+          {WORDS.map((word, i) => (
+            <span key={i}>
+              <span className="w" style={{ "--i": i } as CSSProperties}>
+                {word}
+              </span>
+              {i < WORDS.length - 1 ? " " : null}
+            </span>
+          ))}
         </h1>
 
-        <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
+        <p className="sub">
           We are an independent Singapore-headquartered agency, with offices
           in Indonesia and Malaysia, operating across the region since{" "}
           {FOUNDING_YEAR}.
         </p>
 
-        <a
-          href="#contact"
-          className="mt-10 inline-block rounded-md bg-accent-strong px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-accent-strong-hover"
-        >
-          Get in touch
-        </a>
+        <div className="btns">
+          <a href="#contact" id="hero-cta" className="btn pri">
+            Get in touch
+          </a>
+        </div>
       </div>
     </section>
   );
