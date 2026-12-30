@@ -32,14 +32,20 @@ export function ContactSheet({ children }: { children: React.ReactNode }) {
       if (!phone.matches) setOpen(false);
     };
 
+    // A direct link to the contact section opens the form, on arrival and
+    // when the address changes to it later.
+    const onHash = () => {
+      if (phone.matches && window.location.hash === "#contact") setOpen(true);
+    };
+
     document.addEventListener("click", onClick);
     phone.addEventListener("change", onWidth);
-    // A direct link to the contact section opens the form.
-    const frame =
-      phone.matches && window.location.hash === "#contact" ? requestAnimationFrame(() => setOpen(true)) : 0;
+    window.addEventListener("hashchange", onHash);
+    const frame = requestAnimationFrame(onHash);
 
     return () => {
       cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", onHash);
       document.removeEventListener("click", onClick);
       phone.removeEventListener("change", onWidth);
       delete root.dataset.sheet;

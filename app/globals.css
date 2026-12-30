@@ -600,7 +600,7 @@ h2 {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.sheet-open,
+.cta .sheet-open,
 .sheet-head {
   display: none;
 }
@@ -713,6 +713,8 @@ select.field {
   text-underline-offset: 3px;
   margin-left: 14px;
   padding: 8px 0;
+  display: inline-block;
+  white-space: nowrap;
 }
 .ft p a:hover {
   color: var(--ink);
@@ -1052,7 +1054,7 @@ h1 .w {
   }
 
   /* With the script running, the form leaves the page and opens over it. */
-  html[data-sheet] .sheet-open {
+  html[data-sheet] .cta .sheet-open {
     display: flex;
     margin-top: 0;
   }
