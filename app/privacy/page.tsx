@@ -121,7 +121,9 @@ export default function PrivacyPage() {
 
             <p className="note">
               We may update this policy from time to time. The current version is always on this page.{" "}
-              <Link href="/">Back to home</Link>
+              <Link href="/" prefetch={false}>
+                Back to home
+              </Link>
             </p>
           </article>
         </div>

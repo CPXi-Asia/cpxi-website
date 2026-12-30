@@ -106,7 +106,10 @@ export function SiteNav({ base = "" }: { base?: string }) {
     <>
       <header className="nav">
         <div className="in">
-          <Link href="/" className="nav-home" aria-label="CPXi Asia home">
+          {/* No early fetch of the home page: on another page it would also pull
+              the home page's 34 logos (375 kB) for a visit that may never go
+              there. */}
+          <Link href="/" prefetch={false} className="nav-home" aria-label="CPXi Asia home">
             <Logo className="nav-logo" />
           </Link>
           <span className="sp" />
