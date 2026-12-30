@@ -671,7 +671,7 @@ select.field {
   outline: 2px solid #0a1b45;
   outline-offset: 2px;
 }
-/* #8A1538 on light cyan measures 7.9:1. */
+/* #8A1538 on light cyan measures 7.16:1. */
 .form-err {
   font-size: 14px;
   color: #8a1538;

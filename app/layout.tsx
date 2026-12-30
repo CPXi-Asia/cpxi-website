@@ -47,7 +47,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${geistSans.variable} antialiased`}>
-      {/* Same GTM container as the legacy site — keeps GA4 history and the
+      {/* Same GTM container as the legacy site: keeps GA4 history and the
           Google Ads (AW-710811234) conversion wiring in one property. */}
       <GoogleTagManager gtmId="GTM-WKHW43" />
       <body>

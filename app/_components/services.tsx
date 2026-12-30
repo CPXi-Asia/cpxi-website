@@ -1,5 +1,5 @@
 // The 7 service lines and Growth/Technology split per CPMG-Positioning-v3.pdf
-// (Reuben's CPMG folder) — the same doc behind the navy/teal practice split.
+// (Reuben's CPMG folder): the same doc behind the navy/teal practice split.
 export const GROWTH = [
   "Performance Marketing",
   "Search & Social",

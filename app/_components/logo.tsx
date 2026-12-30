@@ -1,4 +1,4 @@
-// CPXi Asia logo — brand blue mark + wordmark. Mark stays brand-blue;
+// CPXi Asia logo: brand blue mark + wordmark. Mark stays brand-blue;
 // wordmark uses currentColor so it inherits text color from CSS (white on
 // our dark background, easy to recolor later if needed).
 // `width`/`height` are for next/og (Satori), which ignores CSS classes.

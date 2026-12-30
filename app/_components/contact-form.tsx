@@ -39,7 +39,7 @@ export function ContactForm({ formId }: { formId: string }) {
         throw new Error(data?.error ?? `Request failed (${res.status})`);
       }
       setStatus("success");
-      // Lead conversion signal — map to a GA4 key event + Google Ads
+      // Lead conversion signal: map to a GA4 key event + Google Ads
       // conversion in the GTM UI (trigger: custom event "contact_form_submit").
       // lead_source is a fixed value from LEAD_SOURCES; the free-text detail stays out of GTM.
       sendGTMEvent({ event: "contact_form_submit", form_id: formId, lead_source: payload.source || "not_given" });

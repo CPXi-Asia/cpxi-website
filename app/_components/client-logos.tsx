@@ -7,7 +7,7 @@ import { LogoImg } from "./logo-img";
 // `color: false` marks brands with no colour version.
 // `tall` marks vertical lockups that get the full cell height, since the
 // standard height cap renders them illegibly small.
-// `name` is the alt text — the only place crawlers and AI engines can read
+// `name` is the alt text: the only place crawlers and AI engines can read
 // who the clients are.
 // Order interleaves categories so no row reads as all-finance.
 export const LOGOS: ReadonlyArray<{
