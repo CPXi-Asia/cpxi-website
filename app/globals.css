@@ -241,6 +241,13 @@ h2 {
   outline-offset: 2px;
   box-shadow: 0 0 0 5px #fff;
 }
+/* Focus that a script moved after a touch or a click draws no ring: the
+   ring is for keyboard use. The next key press brings it back. Fields are
+   not listed, they keep their ring. */
+html[data-pointer] :is(.mb, .xbtn, .btn, .send):focus-visible {
+  outline: none;
+  box-shadow: none;
+}
 /* Menu and close: a bare icon inside a 44 px touch area. The area reaches
    13 px past the column so the icon itself ends on the column edge. */
 .mb,

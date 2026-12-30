@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { PHONE, isolate, trapTab } from "../_lib/overlay";
+import { PHONE, isolate, trapTab, watchPointer } from "../_lib/overlay";
 import { CONTACT_EMAIL } from "../_lib/site";
 import { Logo } from "./logo";
 
@@ -34,6 +34,7 @@ export function SiteNav({ base = "" }: { base?: string }) {
     const root = document.documentElement;
     const phone = window.matchMedia(PHONE);
     root.dataset.nav = "1";
+    const unwatch = watchPointer();
     const onWidth = () => {
       if (!phone.matches) setOpen(false);
     };
@@ -55,6 +56,7 @@ export function SiteNav({ base = "" }: { base?: string }) {
       cancelAnimationFrame(frame);
       watch?.disconnect();
       phone.removeEventListener("change", onWidth);
+      unwatch();
       delete root.dataset.nav;
     };
   }, []);

@@ -49,3 +49,25 @@ export function trapTab(event: KeyboardEvent, el: HTMLElement) {
 }
 
 export const PHONE = "(max-width: 767px)";
+
+// Marks the page while the last input was a touch or a click, and clears the
+// mark at the next key press. Opening or closing the menu or the form moves
+// focus by script; after a touch, Safari on iPhone drew the keyboard focus
+// ring around the button that received it. globals.css uses the mark to keep
+// that ring for keyboard use only. Returns the function that undoes it.
+export function watchPointer(): () => void {
+  const root = document.documentElement;
+  const onPointer = () => {
+    root.dataset.pointer = "1";
+  };
+  const onKey = () => {
+    delete root.dataset.pointer;
+  };
+  document.addEventListener("pointerdown", onPointer, true);
+  document.addEventListener("keydown", onKey, true);
+  return () => {
+    document.removeEventListener("pointerdown", onPointer, true);
+    document.removeEventListener("keydown", onKey, true);
+    delete root.dataset.pointer;
+  };
+}
