@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { MotionGate } from "../_components/motion-gate";
 import { SiteFooter } from "../_components/site-footer";
 import { SiteNav } from "../_components/site-nav";
 import { ADDRESS, CONTACT_EMAIL, SITE_NAME } from "../_lib/site";
@@ -126,6 +127,7 @@ export default function PrivacyPage() {
         </div>
       </main>
       <SiteFooter />
+      <MotionGate />
     </>
   );
 }
