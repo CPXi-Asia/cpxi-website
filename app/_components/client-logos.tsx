@@ -65,7 +65,7 @@ export function LogoStrip() {
     </div>
   );
   return (
-    <section className="bd k-white strip">
+    <section className="bd k-white strip" data-motion="">
       <div className="mqw" aria-hidden="true">
         <div className="mq">
           {set(true)}
@@ -90,7 +90,7 @@ export function ClientWall() {
         <h2>Trusted by leading brands</h2>
       </div>
       <div className="wall-in">
-        <div className="wall">
+        <div className="wall" data-motion="">
           {ROWS.map((row, i) => (
             <div key={i} className={`wrow r${i}`}>
               <div className="wr">

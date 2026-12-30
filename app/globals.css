@@ -147,6 +147,9 @@ h2 {
 }
 
 /* ---- Top bar: small floating blocks ---- */
+/* The bar has its own layer, apart from the hero's moving layers, so the
+   browser never has to redraw it with them. Order above the page: pinned
+   bar 30, top bar 40, form sheet 60, menu 70. */
 .nav {
   position: fixed;
   top: 0;
@@ -154,6 +157,10 @@ h2 {
   right: 0;
   z-index: 40;
   pointer-events: none;
+  transform: translateZ(0);
+  will-change: transform;
+  isolation: isolate;
+  backface-visibility: hidden;
 }
 .nav .in {
   display: flex;
@@ -319,6 +326,12 @@ h2 {
 .motif-edge {
   position: absolute;
   bottom: 0;
+  max-width: none;
+}
+.motif svg,
+.motif-edge svg {
+  position: absolute;
+  inset: 0;
   max-width: none;
 }
 .motif {
@@ -838,6 +851,11 @@ select.field {
 }
 .mqw:hover .mq {
   animation-play-state: paused;
+}
+/* Off screen, nothing moves. MotionGate sets data-away. */
+[data-away],
+[data-away] * {
+  animation-play-state: paused !important;
 }
 .b1 {
   animation: blink 5s ease-in-out infinite;

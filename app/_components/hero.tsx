@@ -9,7 +9,7 @@ const WORDS = `${TAGLINE}.`.split(" ");
 
 export function Hero() {
   return (
-    <section className="bd k-navy hero">
+    <section className="bd k-navy hero" data-motion="">
       <Squares field={FIELD} className="motif" />
       <Squares field={BAND} className="motif-edge" />
       <div className="in">
