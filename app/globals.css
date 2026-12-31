@@ -719,8 +719,7 @@ select.field {
 }
 
 /* ---- Footer: the logo, the legal line, and the skyline of Singapore on the
-   bottom edge. The city is navy on pink (11.41:1); its lights are the hero's
-   squares. A pink light is a window that shows the ground. ---- */
+   bottom edge. The city is navy on pink (11.41:1). ---- */
 .foot {
   --hl: #0a1b45;
   padding: 44px 0 0;
@@ -767,35 +766,61 @@ select.field {
 .sky-phone {
   display: none;
 }
-.sky .sil {
-  fill: var(--hl);
+/* Every colour of the drawing, in one place. A new style changes these five. */
+.sky {
+  --sky-ink: var(--hl);
+  --sky-ground: var(--bg);
+  --sky-lit: #a6ecff;
+  --sky-water: #3fd0ff;
+  --sky-flow: #3fd0ff;
 }
-.sky .fine {
+.sky path {
   fill: none;
-  stroke: var(--hl);
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
-.sky .rib {
-  fill: none;
-  stroke: var(--bg);
+.sky .s-ink,
+.sky .s-front {
+  fill: var(--sky-ink);
 }
-.sky .q1 {
-  fill: #3fd0ff;
+.sky .s-front {
+  stroke: var(--sky-ground);
+  paint-order: stroke;
 }
-.sky .q3 {
-  fill: var(--bg);
+.sky .s-hole {
+  fill: var(--sky-ground);
 }
-/* A few lights go on and off, slowly. */
-.sky .b1 {
-  animation: blink 11s ease-in-out infinite;
+.sky .s-line {
+  stroke: var(--sky-ink);
 }
-.sky .b2 {
-  animation: blink 14s 2s ease-in-out infinite;
+.sky .s-cut {
+  stroke: var(--sky-ground);
 }
-.sky .b3 {
-  animation: blink 9s 4s ease-in-out infinite;
+.sky .s-lit {
+  stroke: var(--sky-lit);
 }
-.sky .b4 {
-  animation: blink 12s 7s ease-in-out infinite;
+.sky .s-water {
+  stroke: var(--sky-water);
+}
+/* The Merlion's water: long strokes that slide along the arc. */
+.sky .s-flow {
+  stroke: var(--sky-flow);
+  stroke-dasharray: 37 12;
+  animation: flow 2.6s linear infinite;
+}
+.sky-phone .s-flow {
+  stroke-dasharray: 23 7.4;
+  animation-name: flow-phone;
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -49;
+  }
+}
+@keyframes flow-phone {
+  to {
+    stroke-dashoffset: -30.4;
+  }
 }
 
 /* ---- The menu and the pinned bar exist on phones only ---- */
