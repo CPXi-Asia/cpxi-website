@@ -1,43 +1,1383 @@
 @import "tailwindcss";
 
+/* CPXi Asia public site. Colour blocks, one grotesque set large and tight,
+   square corners, dotted dividers. Phone rules sit under 768 px.
+   Every text pair here measures AA or better (WCAG 2.x):
+   navy text on lime 15.71:1, light cyan on navy 12.79:1, navy on light cyan
+   12.79:1, small labels on light cyan 7.06:1, footer text on navy 8.86:1,
+   small labels on white 7.4:1. The pink mark #E0457F is 3.94:1 on white. */
+
 :root {
-  --background: #0a0f1e;
-  --foreground: #f4f4f5;
-  --muted: #9ca3af;
-  --accent: #0d9488;
-  --accent-hover: #14b8a6;
-  /* CTA fills: darker teal so white label passes WCAG AA (5.5:1 vs 3.7:1 on --accent). */
-  --accent-strong: #0f766e;
-  --accent-strong-hover: #115e59;
-  /* Technology-practice blue, brightened from brand navy #1e40af which only
-     hits 2.2:1 on this background — #3b82f6 measures 5.2:1. */
-  --navy: #3b82f6;
-  --surface: #11172a;
-  --surface-border: rgba(255, 255, 255, 0.08);
+  --ac: #00b2e6; /* logo cyan */
+  --pri: #c6ff3d; /* lime, the one primary action */
+  --pk: #e0457f; /* pink mark beside small labels */
+  --navy: #0a1b45;
+  --water: #061130; /* the footer's water, a step darker than navy */
+  --ink: #0b0b0d;
+  --cyan: #a6ecff;
+  --gut: 20px;
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --h1: clamp(54px, 7.4vw, 76px);
+  --h2: clamp(34px, 5.3vw, 54px);
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --bar: 72px; /* height of the top bar */
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
-  --color-accent-strong: var(--accent-strong);
-  --color-accent-strong-hover: var(--accent-strong-hover);
-  --color-navy: var(--navy);
-  --color-surface: var(--surface);
-  --color-surface-border: var(--surface-border);
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
-html, body {
-  background: var(--background);
-  color: var(--foreground);
+html {
+  background: #fff;
+  color: var(--ink);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
   -webkit-font-smoothing: antialiased;
+  background: #fff;
+  color: var(--ink);
+  overflow-x: clip;
 }
 
+/* A link target must not land under the top bar. */
+[id] {
+  scroll-margin-top: calc(var(--bar) + var(--safe-t));
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* ---- Grounds ---- */
+.bd {
+  background: var(--bg);
+  color: var(--fg);
+  position: relative;
+  overflow: hidden;
+}
+.in {
+  width: min(980px, calc(100% - 2 * var(--gut) - var(--safe-l) - var(--safe-r)));
+  margin-inline: auto;
+  position: relative;
+}
+.k-navy {
+  --bg: #0a1b45;
+  --fg: #eaf4ff;
+  --mut: #a9bee0;
+  --line: rgb(166 236 255 / 0.45);
+  --hl: #a6ecff;
+  --panel: rgb(255 255 255 / 0.07);
+  --logo: none;
+}
+.k-white {
+  --bg: #fff;
+  --fg: #0b0b0d;
+  --mut: #55555b;
+  --line: rgb(0 0 0 / 0.45);
+  --hl: #0b0b0d;
+  --panel: #f2f2ee;
+  --logo: invert(1);
+}
+.k-paper {
+  --bg: #f6f6f1;
+  --fg: #0b0b0d;
+  --mut: #55555b;
+  --line: rgb(0 0 0 / 0.45);
+  --hl: #0b0b0d;
+  --panel: #fff;
+  --logo: invert(1);
+}
+.k-cyan {
+  --bg: #a6ecff;
+  --fg: #0a1b45;
+  --mut: #2a4779;
+  --line: rgb(10 27 69 / 0.55);
+  --hl: #0a1b45;
+  --panel: #fff;
+  --logo: invert(1);
+}
+
+/* ---- Type: Geist medium, large and tight ---- */
+h1 {
+  font-weight: 500;
+  font-size: var(--h1);
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  color: var(--hl);
+}
+h2 {
+  font-weight: 500;
+  font-size: var(--h2);
+  line-height: 1;
+  letter-spacing: -0.038em;
+  color: var(--hl);
+}
+.eb {
+  font: 500 11.5px/1 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mut);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.eb::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--pk);
+}
+
+/* ---- Top bar: one navy band, the hero's own colour. At the top it melts
+   into the hero; on scroll it stays one clean band over the light sections.
+   It has its own layer, apart from the hero's moving layers. Order above the
+   page: pinned bar 30, top bar 40, form sheet 60, menu 70. ---- */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  background: var(--navy);
+  color: #fff;
+  padding-top: var(--safe-t);
+  transform: translateZ(0);
+  will-change: transform;
+  isolation: isolate;
+  backface-visibility: hidden;
+}
+.nav .in,
+.mhead {
+  display: flex;
+  align-items: center;
+  height: var(--bar);
+}
+.nav-home {
+  display: block;
+  flex: none;
+  color: #fff;
+  /* Half a pixel up, and the links half a pixel down (below): the wordmark
+     and the links then share one baseline, each within a pixel of the bar's
+     centre line. */
+  margin-bottom: 1px;
+}
+.nav-logo {
+  height: 28px;
+  width: auto;
+  display: block;
+}
+.sp {
+  flex: 1;
+}
+.links {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  padding-top: 2px;
+}
+.links a {
+  color: rgb(255 255 255 / 0.8);
+  padding: 8px 0;
+}
+.links a:hover,
+.links a:focus-visible {
+  color: #fff;
+}
+.nb {
+  height: 40px;
+  padding: 0 18px;
+  margin-left: 32px;
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 500;
+  color: #fff;
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.6);
+  border-radius: 2px;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    box-shadow 0.2s;
+}
+.nb:hover {
+  box-shadow: inset 0 0 0 1.5px #fff;
+}
+.nb.lime {
+  background: var(--pri);
+  color: #04122e;
+  box-shadow: none;
+}
+.nb.lime:hover {
+  background: #d6ff72;
+}
+.nav :focus-visible,
+.menu :focus-visible {
+  outline: 2px solid #c6ff3d;
+  outline-offset: 3px;
+}
+.bar :focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #fff;
+}
+/* Focus that a script moved after a touch or a click draws no ring: the
+   ring is for keyboard use. The next key press brings it back. Fields are
+   not listed, they keep their ring. */
+html[data-pointer] :is(.mb, .xbtn, .btn, .send):focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+/* Menu and close: a bare icon inside a 44 px touch area. The area reaches
+   13 px past the column so the icon itself ends on the column edge. */
+.mb,
+.xbtn {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  cursor: pointer;
+  border-radius: 2px;
+}
+.mb,
+.menu .xbtn {
+  color: #fff;
+  margin-right: -13px;
+}
+.mb {
+  display: none;
+}
+.mb i {
+  width: 18px;
+  height: 10px;
+  border-top: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  display: block;
+}
+.xbtn::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+  transform: rotate(45deg);
+}
+
+/* ---- Buttons ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  padding: 0 22px;
+  font-size: 16px;
+  font-weight: 500;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+.btn.pri {
+  background: var(--pri);
+  color: #04122e;
+}
+.btn.pri:hover {
+  background: #d6ff72;
+}
+.btns {
+  display: flex;
+  gap: 8px;
+}
+
+/* ---- Hero: headline low on the left, squares rising on the right ---- */
+.hero {
+  display: flex;
+  min-height: clamp(612px, calc(100svh - 108px), 720px);
+}
+.hero .in {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 120px 0 48px;
+}
+.hero h1 {
+  max-width: 800px;
+  /* The first letter carries blank space on its left. Pulling the headline
+     back by it puts the letters themselves on the column edge, under the
+     logo and above the paragraph and the button. */
+  margin-left: -0.084em;
+}
+.sub {
+  max-width: 372px;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--fg);
+  margin: 22px 0 24px;
+}
+.motif,
+.motif-edge {
+  position: absolute;
+  bottom: 0;
+  max-width: none;
+}
+.motif svg,
+.motif-edge svg {
+  position: absolute;
+  inset: 0;
+  max-width: none;
+}
+.motif {
+  right: 0;
+  transform-origin: 100% 100%;
+}
+.motif-edge {
+  left: 0;
+  display: none;
+}
+.q1 {
+  fill: var(--ac);
+}
+.q2 {
+  fill: #a6ecff;
+}
+.q3 {
+  fill: #ff8db5;
+}
+.q4 {
+  fill: #c6ff3d;
+}
+
+/* ---- Client logos: the strip under the hero, and the wall ---- */
+.lg {
+  --mh: 30px;
+  --mw: 112px;
+  aspect-ratio: var(--r);
+  height: min(var(--mh), calc(var(--mw) / var(--r)));
+  width: auto;
+  max-width: none;
+  filter: var(--logo);
+  opacity: 0.88;
+  display: block;
+  flex: none;
+}
+.lg.tl {
+  --mh: 46px;
+}
+.strip {
+  padding: 26px 0 18px;
+}
+.mqw {
+  overflow: hidden;
+}
+.mq,
+.mq-set,
+.mq .dup {
+  display: flex;
+  align-items: center;
+  gap: 64px;
+}
+.mq {
+  width: max-content;
+  padding-left: 64px;
+  height: 48px;
+}
+.cap {
+  font-size: 12.5px;
+  color: var(--mut);
+  margin-top: 14px;
+}
+.wallb {
+  padding: 76px 0 80px;
+}
+.wall-in {
+  width: min(980px, calc(100% - 2 * var(--gut) - var(--safe-l) - var(--safe-r)));
+  margin-inline: auto;
+}
+.wall {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 6px;
+  margin-top: 34px;
+}
+.wrow,
+.wr,
+.wt {
+  display: contents;
+}
+.wt.dup {
+  display: none;
+}
+.wt li {
+  height: 78px;
+  background: var(--panel);
+  display: grid;
+  place-items: center;
+  border-radius: 2px;
+}
+
+/* ---- Services: two colour blocks ---- */
+.serv {
+  padding: 84px 0 88px;
+}
+.serv h2 {
+  max-width: 780px;
+}
+.duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 40px;
+}
+.blk {
+  border-radius: 2px;
+  padding: 24px 26px 14px;
+  min-height: 330px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+.blk.gr {
+  background: #0a1b45;
+  color: #a6ecff;
+  --dl: rgb(166 236 255 / 0.45);
+}
+.blk.te {
+  background: #a6ecff;
+  color: #0a1b45;
+  --dl: rgb(10 27 69 / 0.55);
+}
+.blk h3 {
+  font-weight: 500;
+  font-size: 34px;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.blk i {
+  position: absolute;
+  right: 22px;
+  top: 22px;
+  width: 64px;
+  height: 64px;
+  background:
+    linear-gradient(currentColor, currentColor) 0 0 / 20px 20px no-repeat,
+    linear-gradient(currentColor, currentColor) 22px 22px / 20px 20px no-repeat,
+    linear-gradient(currentColor, currentColor) 44px 44px / 20px 20px no-repeat,
+    linear-gradient(currentColor, currentColor) 44px 0 / 20px 20px no-repeat;
+}
+.blk.te i {
+  background:
+    linear-gradient(currentColor, currentColor) 0 44px / 20px 20px no-repeat,
+    linear-gradient(currentColor, currentColor) 22px 22px / 20px 20px no-repeat,
+    linear-gradient(currentColor, currentColor) 44px 0 / 20px 20px no-repeat,
+    linear-gradient(currentColor, currentColor) 0 0 / 20px 20px no-repeat;
+}
+.blk ul {
+  margin-top: auto;
+  padding-top: 40px;
+}
+.blk li {
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  padding: 11px 0;
+  border-top: 1px dotted var(--dl);
+}
+
+/* ---- Partners and award: quiet logo rows ---- */
+.proof {
+  padding: 84px 0;
+}
+.quiet {
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 30px;
+}
+.quiet .eb {
+  margin: 0;
+}
+.quiet hr {
+  border: 0;
+  border-top: 1px dotted var(--line);
+  width: min(520px, 100%);
+}
+.plog {
+  display: flex;
+  gap: 22px 44px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.plog img {
+  --mh: 20px;
+  --mw: 104px;
+  aspect-ratio: var(--r);
+  height: min(var(--mh), calc(var(--mw) / var(--r)));
+  width: auto;
+  max-width: none;
+  filter: var(--logo);
+  opacity: 0.9;
+  display: block;
+}
+.plog.lgx img {
+  --mh: 28px;
+  --mw: 120px;
+}
+.plog.bd3 {
+  gap: 22px 60px;
+}
+.plog.bd3 img {
+  --mh: 46px;
+  --mw: 150px;
+  opacity: 1;
+}
+.plog.bd3 a {
+  display: block;
+}
+.plog.bd3 a:hover img {
+  opacity: 0.7;
+}
+.lead {
+  font-size: 14px;
+  color: var(--mut);
+  max-width: 520px;
+}
+.aw {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  text-align: left;
+}
+.cube {
+  height: 54px;
+  width: auto;
+  max-width: none;
+  display: block;
+  flex: none;
+}
+.aw-t {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.aw-s {
+  font-size: 13px;
+  color: var(--mut);
+  margin-top: 4px;
+}
+
+/* ---- Closing block and the form ---- */
+.cont {
+  padding: 8px 0 80px;
+}
+.cta {
+  border-radius: 2px;
+  padding: 40px 40px 44px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  gap: 60px;
+  background: var(--bg);
+  color: var(--fg);
+}
+.cta dl {
+  margin-top: 44px;
+  display: grid;
+  gap: 20px;
+}
+.cta dt,
+.fld label {
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mut);
+}
+.cta dd {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  margin-top: 6px;
+  border-bottom: 1px dotted var(--line);
+  padding-bottom: 16px;
+  overflow-wrap: anywhere;
+}
+.cta dd a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.cta .sheet-open,
+.sheet-head {
+  display: none;
+}
+.form {
+  display: grid;
+  gap: 10px;
+}
+.fld {
+  display: grid;
+  gap: 6px;
+}
+.field {
+  width: 100%;
+  height: 44px;
+  background: #fff;
+  color: var(--ink);
+  border: 0;
+  border-radius: 2px;
+  padding: 0 12px;
+  font: 400 16px/1.3 var(--font-geist-sans), system-ui, sans-serif;
+  appearance: none;
+}
+textarea.field {
+  height: auto;
+  min-height: 84px;
+  padding: 10px 12px;
+  resize: vertical;
+  display: block;
+}
+select.field {
+  padding-right: 34px;
+  background-image: linear-gradient(45deg, transparent 50%, #0a1b45 50%), linear-gradient(135deg, #0a1b45 50%, transparent 50%);
+  background-position:
+    calc(100% - 17px) 50%,
+    calc(100% - 12px) 50%;
+  background-size:
+    5px 5px,
+    5px 5px;
+  background-repeat: no-repeat;
+  text-overflow: ellipsis;
+}
+.field:focus-visible {
+  outline: 2px solid #0a1b45;
+  outline-offset: 2px;
+}
+.send {
+  height: 52px;
+  width: 100%;
+  background: #0a1b45;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 500;
+  border-radius: 2px;
+  margin-top: 4px;
+  cursor: pointer;
+}
+.send:hover {
+  background: #14306f;
+}
+.send:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.send:focus-visible {
+  outline: 2px solid #0a1b45;
+  outline-offset: 2px;
+}
+/* #8A1538 on light cyan measures 7.16:1. */
+.form-err {
+  font-size: 14px;
+  color: #8a1538;
+}
+.form-done {
+  background: #fff;
+  color: var(--ink);
+  border-radius: 2px;
+  padding: 28px 24px;
+}
+.form-done-t {
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.form-done-s {
+  font-size: 14px;
+  color: #55555b;
+  margin-top: 6px;
+}
+
+/* ---- Footer: the logo, the legal line, and Singapore at night in line only,
+   standing on the water that reflects it. ---- */
+.foot {
+  padding: 44px 0 0;
+}
+.ft {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.ft p {
+  font-size: 12.5px;
+  color: var(--mut);
+}
+.ft p a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-left: 14px;
+  padding: 8px 0;
+  display: inline-block;
+  white-space: nowrap;
+}
+.ft p a:hover {
+  color: #fff;
+}
+.ft-logo {
+  color: #fff;
+  height: 30px;
+  width: auto;
+  flex: none;
+}
+/* Every colour of the drawing, in one place. Line weights are screen pixels
+   at every size. */
+.sky {
+  --o-ground: var(--bg);
+  --o-line: var(--cyan);
+  --o-lit: var(--pri);
+  --o-w: 1.7px;
+  --o-thin: 1px;
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 12px;
+}
+.sky-phone {
+  display: none;
+}
+/* Single classes only: the reflection is a copy (<use>), and rules that name
+   a parent do not reach inside it. */
+.o-form,
+.o-hole,
+.o-line,
+.o-thin,
+.o-lit,
+.o-flow,
+.o-ripple,
+.o-glint,
+.o-star {
+  fill: none;
+  stroke: var(--o-line);
+  stroke-width: var(--o-w);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+/* A form is stroked behind its own fill, so half the weight shows and it
+   hides what stands behind it. */
+.o-form {
+  fill: var(--o-ground);
+  stroke-width: calc(var(--o-w) * 2);
+  paint-order: stroke;
+}
+.o-hole,
+.o-thin,
+.o-lit {
+  stroke-width: var(--o-thin);
+}
+.o-lit {
+  stroke: var(--o-lit);
+}
+.o-star {
+  stroke: #fff;
+  stroke-width: 2px;
+  opacity: 0.5;
+}
+.o-water {
+  fill: var(--water);
+}
+.o-mirror {
+  --o-ground: var(--water);
+  opacity: 0.42;
+}
+.o-ripple {
+  stroke: var(--water);
+  stroke-width: 3px;
+}
+.o-glint {
+  stroke-width: var(--o-thin);
+  opacity: 0.5;
+}
+/* The Merlion's water, when it is on: strokes that slide along the arc. */
+.o-flow {
+  stroke-dasharray: 26 9;
+  animation: flow 2.6s linear infinite;
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -35;
+  }
+}
+
+/* ---- The menu and the pinned bar exist on phones only ---- */
+.menu,
+.bar {
+  display: none;
+}
+
+/* ---- Privacy page ---- */
+.legal {
+  padding: 120px 0 88px;
+}
+.legal article {
+  max-width: 680px;
+}
+.legal h1 {
+  font-size: clamp(44px, 6vw, 60px);
+}
+.legal h2 {
+  font-size: 26px;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-top: 48px;
+}
+.legal p,
+.legal ul {
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #3a3a40;
+}
+.legal ul {
+  list-style: disc;
+  padding-left: 22px;
+}
+.legal li + li {
+  margin-top: 4px;
+}
+.legal a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.legal .dpo {
+  margin-top: 48px;
+  background: #fff;
+  border-radius: 2px;
+  padding: 28px;
+}
+.legal .dpo h2 {
+  margin-top: 0;
+  font-size: 22px;
+}
+.legal .note {
+  margin-top: 48px;
+  font-size: 14px;
+}
+
+/* ---- Motion: more. The headline arrives word by word, the strip runs fast,
+   squares blink. ---- */
+@keyframes mq {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes wr {
+  to {
+    transform: translateX(calc(-50% - 3px));
+  }
+}
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.12;
+  }
+}
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes sheet-in {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.mq {
+  animation: mq 38s linear infinite;
+}
+.mqw:hover .mq {
+  animation-play-state: paused;
+}
+/* Off screen, nothing moves. MotionGate sets data-away. */
+[data-away],
+[data-away] * {
+  animation-play-state: paused !important;
+}
+.b1 {
+  animation: blink 5s ease-in-out infinite;
+}
+.b2 {
+  animation: blink 7s 1.2s ease-in-out infinite;
+}
+.b3 {
+  animation: blink 3.2s 0.6s ease-in-out infinite;
+}
+.b4 {
+  animation: blink 3.2s 2s ease-in-out infinite;
+}
+h1 .w {
+  display: inline-block;
+  animation: up 0.7s calc(var(--i) * 90ms) cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.hero .btn.pri {
+  animation: up 0.7s 900ms both;
+}
+
+/* ---- A tall, wide window: the field of squares grows so it fills the
+   space the headline leaves above it. The headline stays low on the left. ---- */
+@media (min-width: 1400px) and (min-height: 880px) {
+  .motif {
+    transform: scale(1.3);
+  }
+}
+
+/* ---- Between a phone and a full desktop ---- */
+@media (min-width: 768px) and (max-width: 1099px) {
+  .hero {
+    min-height: clamp(560px, calc(100svh - 108px), 640px);
+  }
+  .motif {
+    transform: scale(0.6);
+  }
+  .cta {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 36px;
+    padding: 32px 28px 36px;
+  }
+  .cta dd {
+    font-size: 17px;
+  }
+}
+
+/* ---- Phones ---- */
+@media (max-width: 767px) {
+  /* Safari on iPhone shows the page's background colour past the end of the
+     page, in the strip under its own bar. While the footer is in view
+     (MotionGate sets data-ground) that colour is the footer's water, so
+     the water runs to the bottom of the screen. Only then:
+     higher up, Safari would tint its bar navy over the light sections.
+     Every section and the footer paint their own ground, so nothing on the
+     page itself changes. */
+  html[data-ground],
+  html[data-ground] body {
+    background: var(--water);
+  }
+  :root {
+    /* 54 px. Under 351 px of screen it eases down so the longest word,
+       "Performance", stays whole on one line (49 px at 320). */
+    --h1: min(54px, 15.4vw);
+    --h2: 34px;
+    --bar: 64px;
+  }
+  .nav-logo {
+    height: 26px;
+  }
+  .links,
+  .nb {
+    display: none;
+  }
+  .mb {
+    display: grid;
+  }
+
+  .btns {
+    display: grid;
+  }
+  .hero {
+    min-height: max(600px, calc(100svh - 175px));
+  }
+  .hero .in {
+    padding: 110px 0 104px;
+  }
+  .sub {
+    margin: 16px 0 20px;
+    max-width: 330px;
+  }
+  /* The squares become a thin band on the bottom edge. */
+  .motif {
+    display: none;
+  }
+  .motif-edge {
+    display: block;
+  }
+
+  .lg {
+    --mh: 26px;
+    --mw: 86px;
+  }
+  .lg.tl {
+    --mh: 40px;
+  }
+  .strip {
+    padding: 22px 0 16px;
+  }
+  .mq,
+  .mq-set,
+  .mq .dup {
+    gap: 44px;
+  }
+  .mq {
+    padding-left: 44px;
+    height: 44px;
+    animation-duration: 26s;
+  }
+  .cap {
+    margin-top: 12px;
+  }
+
+  .wallb,
+  .serv,
+  .proof {
+    padding: 52px 0 56px;
+  }
+  /* The 34 logos in three rows that slide, the middle one the other way. */
+  .wall-in {
+    width: auto;
+  }
+  .wall {
+    display: grid;
+    grid-template-columns: none;
+    gap: 6px;
+    margin-top: 26px;
+    overflow: hidden;
+  }
+  .wrow {
+    display: block;
+  }
+  .wr {
+    display: flex;
+    gap: 6px;
+    width: max-content;
+    animation: wr 30s linear infinite;
+  }
+  .wrow.r1 .wr {
+    animation-direction: reverse;
+    animation-duration: 36s;
+  }
+  .wrow.r2 .wr {
+    animation-duration: 42s;
+  }
+  .wt,
+  .wt.dup {
+    display: flex;
+    gap: 6px;
+  }
+  .wt li {
+    width: 112.6px;
+    height: 66px;
+    flex: none;
+  }
+
+  .duo {
+    grid-template-columns: 1fr;
+    margin-top: 30px;
+  }
+  .blk {
+    padding: 22px 22px 12px;
+    min-height: 310px;
+  }
+  .blk h3 {
+    font-size: 32px;
+  }
+  .blk i {
+    right: 20px;
+    top: 20px;
+  }
+  .blk li {
+    font-size: 20px;
+  }
+
+  .quiet {
+    gap: 26px;
+  }
+  .plog {
+    gap: 18px 26px;
+  }
+  .plog img {
+    --mw: 100px;
+  }
+  .plog.lgx img {
+    --mw: 110px;
+  }
+  .plog.bd3 {
+    gap: 22px 34px;
+  }
+  .plog.bd3 img {
+    --mh: 44px;
+    --mw: 130px;
+  }
+  .aw {
+    gap: 16px;
+  }
+  .aw-t {
+    font-size: 16px;
+  }
+
+  .cont {
+    padding: 8px 0 56px;
+  }
+  .cta {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 28px 20px 26px;
+    gap: 26px;
+  }
+  .cta-info {
+    display: grid;
+    gap: 26px;
+  }
+  .cta dl {
+    margin-top: 0;
+    gap: 16px;
+  }
+  .cta dd {
+    font-size: 17px;
+    padding-bottom: 14px;
+  }
+  .field {
+    height: 46px;
+  }
+
+  /* With the script running, the form leaves the page and opens over it. */
+  html[data-sheet] .cta .sheet-open {
+    display: flex;
+    margin-top: 0;
+  }
+  html[data-sheet] .sheet {
+    display: none;
+  }
+  html[data-sheet] .sheet.open {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: var(--vvt, 0px);
+    height: var(--vvh, 100dvh);
+    z-index: 60;
+    background: rgb(4 10 28 / 0.62);
+  }
+  html[data-sheet] .sheet.open .sheet-panel {
+    background: #a6ecff;
+    color: #0a1b45;
+    border-radius: 2px 2px 0 0;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100% - var(--safe-t));
+    animation: sheet-in 0.28s both;
+  }
+  html[data-sheet] .sheet.open .sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex: none;
+    padding: 16px calc(20px + var(--safe-r)) 14px calc(20px + var(--safe-l));
+  }
+  html[data-sheet] .sheet.open .sheet-head h2 {
+    color: #0a1b45;
+  }
+  html[data-sheet] .sheet.open .sheet-head .xbtn {
+    background: #fff;
+    color: var(--ink);
+  }
+  html[data-sheet] .sheet.open .sheet-body {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 4px calc(20px + var(--safe-r)) calc(26px + var(--safe-b)) calc(20px + var(--safe-l));
+  }
+
+  /* The menu fills the screen, with very large links. It also opens with no
+     script: the button links to #menu. */
+  html:not([data-nav]) .menu:target,
+  .menu.open {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    background: var(--bg);
+    color: var(--fg);
+    padding: var(--safe-t) calc(20px + var(--safe-r)) calc(24px + var(--safe-b)) calc(20px + var(--safe-l));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    animation: menu-in 0.18s both;
+  }
+  .mhead {
+    justify-content: space-between;
+    flex: none;
+  }
+  .big {
+    margin-top: 24px;
+    display: grid;
+  }
+  .big a {
+    font-size: min(54px, 15.4vw);
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    line-height: 1;
+    color: var(--hl);
+    padding: 16px 0 18px;
+    border-bottom: 1px dotted var(--line);
+  }
+  .mfoot {
+    margin-top: auto;
+    padding-top: 32px;
+    display: grid;
+    gap: 14px;
+  }
+  .mmail {
+    font-size: 14px;
+    color: var(--mut);
+    padding: 4px 0;
+    justify-self: start;
+  }
+  /* The contact bar, pinned to the bottom. It clears the home indicator. */
+  .bar {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    padding: 10px calc(20px + var(--safe-r)) calc(10px + var(--safe-b)) calc(20px + var(--safe-l));
+    background: #fff;
+    border-top: 1px dotted rgb(0 0 0 / 0.45);
+    transform: translateY(101%);
+    visibility: hidden;
+    transition:
+      transform 0.25s,
+      visibility 0s 0.25s;
+  }
+  .bar.on {
+    transform: none;
+    visibility: visible;
+    transition:
+      transform 0.25s,
+      visibility 0s;
+  }
+  .bar .btn {
+    display: flex;
+  }
+
+  .foot {
+    padding: 32px 0 0;
+  }
+  .ft {
+    display: grid;
+    gap: 10px;
+    justify-items: start;
+  }
+  .ft-logo {
+    height: 28px;
+  }
+  /* Small drawings take a heavier line. */
+  .sky {
+    --o-w: 1.8px;
+    --o-thin: 1.15px;
+  }
+}
+@media (max-width: 600px) {
+  .sky-wide {
+    display: none;
+  }
+  .sky-phone {
+    display: block;
+  }
+}
+@media (max-width: 767px) {
+  .legal {
+    padding: 96px 0 56px;
+  }
+}
+
+/* ---- Reduced motion: nothing moves by itself. The strip and the sliding
+   rows stay still and scroll by hand. ---- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .mqw,
+  .wrow {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .mqw::-webkit-scrollbar,
+  .wrow::-webkit-scrollbar {
+    display: none;
+  }
+  .mq .dup,
+  .wt.dup {
+    display: none;
+  }
+  .mq {
+    padding-right: 64px;
+  }
+}
+
+/* On a phone the form is out of the page from the first paint, not from the
+   moment the script runs: taking it out late pulled the footer up under a
+   visitor who had already jumped down. If the script never arrives, the
+   button leads to #contact and the form then shows in the page. */
+@media (scripting: enabled) and (max-width: 767px) {
+  html:not([data-sheet]) .sheet {
+    display: none;
+  }
+  html:not([data-sheet]) #contact:target .sheet {
+    display: block;
+  }
+  html:not([data-sheet]) .cta .sheet-open {
+    display: flex;
+    margin-top: 0;
+  }
+}
+
+/* With scripts turned off the form cannot send (the endpoint takes a script
+   request only), so it steps aside and email and LinkedIn carry the contact. */
+@media (scripting: none) {
+  .sheet {
+    display: none;
+  }
+}

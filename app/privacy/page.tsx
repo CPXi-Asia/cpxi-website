@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Logo } from "../_components/logo";
+import { MotionGate } from "../_components/motion-gate";
+import { SiteFooter } from "../_components/site-footer";
+import { SiteNav } from "../_components/site-nav";
 import { ADDRESS, CONTACT_EMAIL, SITE_NAME } from "../_lib/site";
 
 // Plain-language notice under Singapore's PDPA, describing what this site
@@ -83,53 +85,51 @@ const SECTIONS: { heading: string; body: (string | { list: string[] })[] }[] = [
 
 export default function PrivacyPage() {
   return (
-    <main className="px-6 pb-24 pt-8 sm:px-10 lg:px-16">
-      <header>
-        <Link href="/" aria-label={`${SITE_NAME} home`} className="inline-block">
-          <Logo className="h-8 w-auto text-foreground sm:h-10" />
-        </Link>
-      </header>
-      <article className="mx-auto mt-14 max-w-3xl sm:mt-20">
-        <h1 className="text-4xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-5xl">
-          Privacy policy
-        </h1>
+    <>
+      <SiteNav base="/" />
+      <main className="bd k-paper legal">
+        <div className="in">
+          <article>
+            <h1>Privacy policy</h1>
 
-        {SECTIONS.map((s) => (
-          <section key={s.heading} className="mt-12">
-            <h2 className="text-2xl font-bold tracking-tight text-foreground">{s.heading}</h2>
-            {s.body.map((b, i) =>
-              typeof b === "string" ? (
-                <p key={i} className="mt-4 leading-relaxed text-muted">
-                  {b}
-                </p>
-              ) : (
-                <ul key={i} className="mt-4 list-disc space-y-1 pl-6 leading-relaxed text-muted">
-                  {b.list.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              ),
-            )}
-          </section>
-        ))}
+            {SECTIONS.map((s) => (
+              <section key={s.heading}>
+                <h2>{s.heading}</h2>
+                {s.body.map((b, i) =>
+                  typeof b === "string" ? (
+                    <p key={i}>{b}</p>
+                  ) : (
+                    <ul key={i}>
+                      {b.list.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  ),
+                )}
+              </section>
+            ))}
 
-        <section className="mt-12 rounded-xl border border-surface-border bg-surface p-6 sm:p-8">
-          <h2 className="text-xl font-bold tracking-tight text-foreground">Contact our Data Protection Officer</h2>
-          <p className="mt-3 leading-relaxed text-muted">
-            Email{" "}
-            <a href={`mailto:${CONTACT_EMAIL}?subject=Personal%20data%20request`} className="text-accent underline underline-offset-4 hover:text-accent-hover">
-              {CONTACT_EMAIL}
-            </a>{" "}
-            with the subject &ldquo;Personal data request&rdquo;, or write to the Data Protection Officer,{" "}
-            {SITE_NAME}, {ADDRESS}.
-          </p>
-        </section>
+            <section className="dpo">
+              <h2>Contact our Data Protection Officer</h2>
+              <p>
+                Email{" "}
+                <a href={`mailto:${CONTACT_EMAIL}?subject=Personal%20data%20request`}>{CONTACT_EMAIL}</a> with the
+                subject &ldquo;Personal data request&rdquo;, or write to the Data Protection Officer, {SITE_NAME},{" "}
+                {ADDRESS}.
+              </p>
+            </section>
 
-        <p className="mt-12 text-sm text-muted">
-          We may update this policy from time to time. The current version is always on this page.{" "}
-          <Link href="/" className="text-accent hover:text-accent-hover">Back to home</Link>
-        </p>
-      </article>
-    </main>
+            <p className="note">
+              We may update this policy from time to time. The current version is always on this page.{" "}
+              <Link href="/" prefetch={false}>
+                Back to home
+              </Link>
+            </p>
+          </article>
+        </div>
+      </main>
+      <SiteFooter />
+      <MotionGate />
+    </>
   );
 }
