@@ -6,7 +6,7 @@ import { useEffect } from "react";
 // while they are off screen. Each part carries `data-motion`; globals.css
 // pauses what sits inside one marked `data-away`. With no script they run.
 // It also marks the page (`data-ground` on the root) while the footer is in
-// view: globals.css then gives the page the footer ground's navy, which
+// view: globals.css then gives the page the footer water's navy, which
 // Safari on iPhone shows past the end of the page, under its own bar.
 export function MotionGate() {
   useEffect(() => {

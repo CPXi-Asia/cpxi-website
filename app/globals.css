@@ -4,7 +4,7 @@
    square corners, dotted dividers. Phone rules sit under 768 px.
    Every text pair here measures AA or better (WCAG 2.x):
    navy text on lime 15.71:1, light cyan on navy 12.79:1, navy on light cyan
-   12.79:1, small labels on light cyan 7.06:1, footer text on pink 6.71:1,
+   12.79:1, small labels on light cyan 7.06:1, footer text on navy 8.86:1,
    small labels on white 7.4:1. The pink mark #E0457F is 3.94:1 on white. */
 
 :root {
@@ -12,6 +12,7 @@
   --pri: #c6ff3d; /* lime, the one primary action */
   --pk: #e0457f; /* pink mark beside small labels */
   --navy: #0a1b45;
+  --water: #061130; /* the footer's water, a step darker than navy */
   --ink: #0b0b0d;
   --cyan: #a6ecff;
   --gut: 20px;
@@ -101,15 +102,6 @@ body {
   --mut: #2a4779;
   --line: rgb(10 27 69 / 0.55);
   --hl: #0a1b45;
-  --panel: #fff;
-  --logo: invert(1);
-}
-.k-pink {
-  --bg: #ffc6d9;
-  --fg: #0b0b0d;
-  --mut: #5b3a45;
-  --line: rgb(0 0 0 / 0.5);
-  --hl: #0b0b0d;
   --panel: #fff;
   --logo: invert(1);
 }
@@ -718,10 +710,9 @@ select.field {
   margin-top: 6px;
 }
 
-/* ---- Footer: the logo, the legal line, and the skyline of Singapore on the
-   bottom edge. The city is navy on pink (11.41:1). ---- */
+/* ---- Footer: the logo, the legal line, and Singapore at night in line only,
+   standing on the water that reflects it. ---- */
 .foot {
-  --hl: #0a1b45;
   padding: 44px 0 0;
 }
 .ft {
@@ -743,83 +734,91 @@ select.field {
   white-space: nowrap;
 }
 .ft p a:hover {
-  color: var(--ink);
+  color: #fff;
 }
 .ft-logo {
-  color: var(--hl);
+  color: #fff;
   height: 30px;
   width: auto;
   flex: none;
 }
+/* Every colour of the drawing, in one place. Line weights are screen pixels
+   at every size. */
 .sky {
-  position: relative;
-  width: 100%;
-  margin-top: 4px;
-}
-.sky svg {
+  --o-ground: var(--bg);
+  --o-line: var(--cyan);
+  --o-lit: var(--pri);
+  --o-w: 1.7px;
+  --o-thin: 1px;
   display: block;
-  position: absolute;
-  inset: 0;
   width: 100%;
-  height: 100%;
+  height: auto;
+  margin-top: 12px;
 }
 .sky-phone {
   display: none;
 }
-/* Every colour of the drawing, in one place. A new style changes these five. */
-.sky {
-  --sky-ink: var(--hl);
-  --sky-ground: var(--bg);
-  --sky-lit: #a6ecff;
-  --sky-water: #3fd0ff;
-  --sky-flow: #3fd0ff;
-}
-.sky path {
+/* Single classes only: the reflection is a copy (<use>), and rules that name
+   a parent do not reach inside it. */
+.o-form,
+.o-hole,
+.o-line,
+.o-thin,
+.o-lit,
+.o-flow,
+.o-ripple,
+.o-glint,
+.o-star {
   fill: none;
+  stroke: var(--o-line);
+  stroke-width: var(--o-w);
   stroke-linecap: round;
   stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
 }
-.sky .s-ink,
-.sky .s-front {
-  fill: var(--sky-ink);
-}
-.sky .s-front {
-  stroke: var(--sky-ground);
+/* A form is stroked behind its own fill, so half the weight shows and it
+   hides what stands behind it. */
+.o-form {
+  fill: var(--o-ground);
+  stroke-width: calc(var(--o-w) * 2);
   paint-order: stroke;
 }
-.sky .s-hole {
-  fill: var(--sky-ground);
+.o-hole,
+.o-thin,
+.o-lit {
+  stroke-width: var(--o-thin);
 }
-.sky .s-line {
-  stroke: var(--sky-ink);
+.o-lit {
+  stroke: var(--o-lit);
 }
-.sky .s-cut {
-  stroke: var(--sky-ground);
+.o-star {
+  stroke: #fff;
+  stroke-width: 2px;
+  opacity: 0.5;
 }
-.sky .s-lit {
-  stroke: var(--sky-lit);
+.o-water {
+  fill: var(--water);
 }
-.sky .s-water {
-  stroke: var(--sky-water);
+.o-mirror {
+  --o-ground: var(--water);
+  opacity: 0.42;
 }
-/* The Merlion's water: long strokes that slide along the arc. */
-.sky .s-flow {
-  stroke: var(--sky-flow);
-  stroke-dasharray: 37 12;
+.o-ripple {
+  stroke: var(--water);
+  stroke-width: 3px;
+}
+.o-glint {
+  stroke-width: var(--o-thin);
+  opacity: 0.5;
+}
+/* The Merlion's water, when it is on: strokes that slide along the arc. */
+.o-flow {
+  stroke-dasharray: 26 9;
   animation: flow 2.6s linear infinite;
-}
-.sky-phone .s-flow {
-  stroke-dasharray: 23 7.4;
-  animation-name: flow-phone;
 }
 @keyframes flow {
   to {
-    stroke-dashoffset: -49;
-  }
-}
-@keyframes flow-phone {
-  to {
-    stroke-dashoffset: -30.4;
+    stroke-dashoffset: -35;
   }
 }
 
@@ -989,14 +988,14 @@ h1 .w {
 @media (max-width: 767px) {
   /* Safari on iPhone shows the page's background colour past the end of the
      page, in the strip under its own bar. While the footer is in view
-     (MotionGate sets data-ground) that colour is the footer ground's navy,
-     so the skyline's ground runs to the bottom of the screen. Only then:
+     (MotionGate sets data-ground) that colour is the footer's water, so
+     the water runs to the bottom of the screen. Only then:
      higher up, Safari would tint its bar navy over the light sections.
      Every section and the footer paint their own ground, so nothing on the
      page itself changes. */
   html[data-ground],
   html[data-ground] body {
-    background: var(--navy);
+    background: var(--water);
   }
   :root {
     /* 54 px. Under 351 px of screen it eases down so the longest word,
@@ -1308,6 +1307,11 @@ h1 .w {
   .ft-logo {
     height: 28px;
   }
+  /* Small drawings take a heavier line. */
+  .sky {
+    --o-w: 1.8px;
+    --o-thin: 1.15px;
+  }
 }
 @media (max-width: 600px) {
   .sky-wide {
@@ -1350,6 +1354,23 @@ h1 .w {
   }
   .mq {
     padding-right: 64px;
+  }
+}
+
+/* On a phone the form is out of the page from the first paint, not from the
+   moment the script runs: taking it out late pulled the footer up under a
+   visitor who had already jumped down. If the script never arrives, the
+   button leads to #contact and the form then shows in the page. */
+@media (scripting: enabled) and (max-width: 767px) {
+  html:not([data-sheet]) .sheet {
+    display: none;
+  }
+  html:not([data-sheet]) #contact:target .sheet {
+    display: block;
+  }
+  html:not([data-sheet]) .cta .sheet-open {
+    display: flex;
+    margin-top: 0;
   }
 }
 

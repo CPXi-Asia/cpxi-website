@@ -5,10 +5,10 @@ import { Skyline } from "./skyline";
 
 export function SiteFooter() {
   return (
-    <footer className="bd k-pink foot" data-motion>
+    <footer className="bd k-navy foot" data-motion>
       <div className="in">
         <div className="ft">
-          <Logo mono className="ft-logo" />
+          <Logo className="ft-logo" />
           <p>
             © {new Date().getFullYear()} CPXi Asia. All rights reserved.
             <Link href="/privacy">Privacy policy</Link>

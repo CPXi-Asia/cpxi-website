@@ -1,10 +1,11 @@
-// The footer's skyline of Singapore: our own drawing, made here in code. No
-// outside picture was traced. This file holds shapes only, never a colour: each
-// mark says what it is (ink, a hole, a cut line, water) and the stylesheet
-// gives it a colour through the --sky-* variables.
-// Wide screens, left to right: business towers with a row of shophouses in
-// front, the Merlion, the Esplanade domes, the Singapore Flyer, the ArtScience
-// Museum, Marina Bay Sands and the Supertrees. Phones get their own crop.
+// The landmarks of Singapore: our own drawing, made here in code. No outside
+// picture was traced. This file holds shapes only, never a colour: each mark
+// says what it is (ink, a hole, a cut line, water) and the stylesheet gives it
+// a colour. The page draws them as outlines (see _components/skyline.tsx).
+// Footer, wide screens, left to right: business towers with shophouses in
+// front, the Esplanade domes, the Singapore Flyer, the ArtScience Museum,
+// Marina Bay Sands and the Supertrees. Phones get their own, shorter row. The
+// hero's garden takes three of the same landmarks (see garden.ts).
 // A seeded generator breaks the window lines, so every build is the same city.
 export type Kind =
   | "ink" // a filled form
@@ -16,7 +17,14 @@ export type Kind =
   | "water" // the Merlion's jet
   | "flow"; // the parts of the jet that move
 export type Mark = { k: Kind; d: string; w?: number };
-export type Skyline = { width: number; height: number; marks: Mark[] };
+// `floor` is the shoreline; from there down to `height` it is water.
+export type Skyline = { width: number; height: number; floor: number; marks: Mark[] };
+
+// The Merlion is off: showing it on a company site needs the Singapore Tourism
+// Board's permission (section 39 of the Singapore Tourism Board Act 1963).
+// Both rows are composed with it and without it, so this one word is the whole
+// change. Turn it on only once the permission is in hand.
+const MERLION = false as boolean;
 
 // ---- Small tools. A landmark is drawn around x = 0, standing on y = 0, with
 // y growing downwards as in SVG. `at` moves and scales it into the row. ----
@@ -36,7 +44,7 @@ function at(marks: Mark[], x: number, s = 1): Mark[] {
     }),
   }));
 }
-function rng(seed: number) {
+export function rng(seed: number) {
   let s = seed;
   return () => {
     s = (s + 0x6d2b79f5) | 0;
@@ -244,7 +252,7 @@ function sands(seed: number, pitch = 9): Mark[] {
 }
 
 // ---- One Supertree: a slim trunk that opens into a wide flat crown. ----
-function tree(h: number): Mark[] {
+function supertree(h: number): Mark[] {
   const c = h * 0.27 + 8;
   const f = -h * 0.5;
   let ribs = "";
@@ -258,12 +266,6 @@ function tree(h: number): Mark[] {
     { k: "cut", d: ribs, w: 1.1 },
   ];
 }
-
-// The strip of water along the front, with a few level ripples.
-const strip = (w: number, ripples: [number, number, number][]): Mark[] => [
-  { k: "ink", d: `M-20 -1L${w + 20} -1L${w + 20} 24L-20 24Z` },
-  { k: "cut", d: ripples.map(([x, y, l]) => `M${x} ${y}L${x + l} ${y}`).join(""), w: 1.6 },
-];
 
 // Writes a path with steps from the last point instead of full positions: the
 // repeated lines and scales then read the same, and the page stays light.
@@ -293,7 +295,8 @@ function compact(d: string, floor: number): string {
   });
 }
 
-function draw(width: number, height: number, floor: number, groups: Mark[][]): Skyline {
+// Joins groups of marks and stands them on `floor`.
+function stand(groups: Mark[][], floor: number): Mark[] {
   const marks: Mark[] = [];
   for (const m of groups.flat()) {
     const last = marks[marks.length - 1];
@@ -301,10 +304,10 @@ function draw(width: number, height: number, floor: number, groups: Mark[][]): S
     if (last && last.k === m.k && last.w === m.w && m.k !== "front") last.d += m.d;
     else marks.push({ ...m });
   }
-  return { width, height, marks: marks.map((m) => ({ ...m, d: compact(m.d, floor) })) };
+  return marks.map((m) => ({ ...m, d: compact(m.d, floor) }));
 }
 
-export const SKYLINE = draw(1440, 268, 257, [
+const TOWERS = [
   at(tower({ w: 50, h: 96, form: box(50, 96), win: "level" }, 3), -12),
   at(tower({ w: 58, h: 196, top: 40, win: "up", form: "M0 0L0 -150L8 -160L8 -182L18 -196L40 -196L50 -182L50 -160L58 -150L58 0Z" }, 8), 44),
   at(tower({ w: 46, h: 140, top: 20, win: "level", form: "M0 0L0 -124C0 -146 46 -146 46 -124L46 0Z" }, 5), 108),
@@ -312,21 +315,34 @@ export const SKYLINE = draw(1440, 268, 257, [
   at(tower({ w: 56, h: 172, top: 52, left: 12, win: "up", form: "M0 0C0 -70 6 -140 44 -178L56 -178L56 0Z" }, 21), 216),
   at(tower({ w: 44, h: 112, win: "level", form: box(44, 112) }, 4), 280),
   at(shophouses(4), 272),
-  at(merlion(), 446),
-  at(dome(70, 45), 662),
-  at(dome(86, 57), 712),
-  at(flyer(80), 875),
-  at(lotus(), 1035, 0.88),
-  at(sands(7), 1110, 0.84),
-  at(tree(74), 1359),
-  at(tree(112), 1394),
-  strip(1440, [[592, 3, 62], [576, 7, 30], [622, 7, 44]]),
-]);
+];
 
-export const SKYLINE_PHONE = draw(390, 168, 160, [
-  at(merlion(), 26, 0.62),
-  at(flyer(80), 182, 0.42),
-  at(sands(7, 15), 250, 0.41),
-  at(tree(112), 371, 0.42),
-  strip(390, [[134, 3, 24], [124, 5.5, 14]]),
-]);
+const WIDE = MERLION
+  ? [
+      at(merlion(), 446),
+      at(dome(70, 45), 662),
+      at(dome(86, 57), 712),
+      at(flyer(80), 875),
+      at(lotus(), 1035, 0.88),
+      at(sands(7), 1110, 0.84),
+      at(supertree(74), 1359),
+      at(supertree(112), 1394),
+    ]
+  : [
+      at(shophouses(4), 400),
+      at(dome(70, 45), 560),
+      at(dome(86, 57), 612),
+      at(flyer(80), 800),
+      at(lotus(), 962, 0.88),
+      at(sands(7), 1042, 0.84),
+      at(supertree(74), 1286),
+      at(supertree(112), 1330),
+      at(supertree(90), 1396),
+    ];
+
+const PHONE = MERLION
+  ? [at(merlion(), 26, 0.62), at(flyer(80), 186, 0.44), at(sands(7, 18), 252, 0.41), at(supertree(112), 372, 0.44)]
+  : [at(dome(86, 57), -22, 0.6), at(flyer(80), 86, 0.57), at(sands(7, 18), 184, 0.5), at(supertree(74), 337, 0.6), at(supertree(112), 368, 0.6)];
+
+export const SKYLINE: Skyline = { width: 1440, height: 356, floor: 257, marks: stand([...TOWERS, ...WIDE], 257) };
+export const SKYLINE_PHONE: Skyline = { width: 390, height: 236, floor: 160, marks: stand(PHONE, 160) };
